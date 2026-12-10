@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { canonicalUrl } from '@/lib/seo'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
   description:
     'We design AI-powered systems and high-quality websites that scale with your ambition — built on a decade of engineering excellence.',
   metadataBase: new URL('https://ultimateqa.com'),
+  alternates: { canonical: canonicalUrl('/') },
   openGraph: {
     title: 'UltimateQA — High-Quality Websites & Agentic AI Systems',
     description:

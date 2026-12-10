@@ -30,10 +30,22 @@ function readDir(dir: string): Post[] {
     })
 }
 
-export function getAllPosts(): Post[] {
+function loadPosts(): Post[] {
   if (cache) return cache
-  cache = [...readDir('posts'), ...(SHOW_DRAFTS ? readDir('drafts') : [])].sort((a, b) => b.date.localeCompare(a.date))
+  // Note My Life files live beside posts so a root-level Legacy slug is never taken by an app update.
+  cache = [...readDir('posts'), ...readDir('note-my-life'), ...(SHOW_DRAFTS ? readDir('drafts') : [])].sort((a, b) =>
+    b.date.localeCompare(a.date)
+  )
   return cache
+}
+
+export function getAllPosts(): Post[] {
+  return loadPosts().filter((p) => p.section !== 'note-my-life')
+}
+
+/** Published Note My Life updates. Drafts in that folder follow the same SHOW_DRAFTS rule as other drafts. */
+export function getNoteMyLifePosts(): Post[] {
+  return loadPosts().filter((p) => p.section === 'note-my-life' && (p.status !== 'draft' || SHOW_DRAFTS))
 }
 
 /** Engineering Library Posts: everything with a Topic. */
@@ -70,6 +82,10 @@ function toEntry(p: Post, dek: string, fromLibrary: boolean): BlogEntry {
 
 export function getPost(slug: string): Post | undefined {
   return getAllPosts().find((p) => p.slug === slug)
+}
+
+export function getNoteMyLifePost(slug: string): Post | undefined {
+  return getNoteMyLifePosts().find((p) => p.slug === slug)
 }
 
 export function getPostsByTopic(topic: string): Post[] {

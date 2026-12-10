@@ -99,6 +99,13 @@ export interface PostFrontmatter {
   /** Engineering Library Posts have a Topic; Blog Posts have a Goal instead. */
   topic?: string
   goal?: GoalId
+  /**
+   * Note My Life updates are their own section (`note-my-life`), not a Goal and not an Engineering Library Topic.
+   * They are served at `/blog/note-my-life/<slug>/` so they do not occupy a root URL a Legacy Post might still need.
+   */
+  section?: 'note-my-life'
+  /** Path of the source post in nadvolod/LifeNotes, for the cross-repo update workflow. */
+  sourcePath?: string
   /** Where a Blog Post sits on the /blog front page. */
   placement?: 'lead' | 'start-here'
   /** Drafts are only built locally or when SHOW_DRAFTS=1. */

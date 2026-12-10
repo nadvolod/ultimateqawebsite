@@ -47,6 +47,13 @@ _Avoid_: archive, old blog
 One of a small set of technical subject groupings (e.g. Selenium, test automation) that organises the Engineering Library, replacing the Legacy Site's categories and tags.
 _Avoid_: category, tag
 
+**Note My Life**:
+Nikolay's app at notemylife.com for capturing a life lesson so you never learn the same lesson twice. Updates about it are a section of the Blog, not an Engineering Library Topic.
+_Avoid_: LifeNotes (the repo name), the product name "Note My Life" written as "Notemylife"
+
+**Note My Life update**:
+A user-facing launch post adapted from `nadvolod/LifeNotes` `v2/content/blog/`, published at `/blog/note-my-life/<slug>/` and linked back to notemylife.com.
+
 **Bridge Post**:
 A Legacy Site Post that lives in the Engineering Library but is also useful to business owners, so it is listed under a Goal in the Blog as well.
 

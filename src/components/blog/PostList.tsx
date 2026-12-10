@@ -3,7 +3,15 @@ import type { Post } from '@/types'
 import { getTopic } from '@/data/topics'
 import { formatDate } from '@/lib/utils'
 
-export function PostList({ posts, showTopic = false }: { posts: Post[]; showTopic?: boolean }) {
+export function PostList({
+  posts,
+  showTopic = false,
+  hrefFor = (post) => `/${post.slug}/`,
+}: {
+  posts: Post[]
+  showTopic?: boolean
+  hrefFor?: (post: Post) => string
+}) {
   return (
     <ul>
       {posts.map((post) => (
@@ -14,7 +22,7 @@ export function PostList({ posts, showTopic = false }: { posts: Post[]; showTopi
             </time>
             <div>
               <h3 className="font-display text-[23px] font-bold leading-snug text-uqa-ink">
-                <Link href={`/${post.slug}/`} className="hover:text-uqa-deep-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-uqa-sky">
+                <Link href={hrefFor(post)} className="hover:text-uqa-deep-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-uqa-sky">
                   {post.title}
                 </Link>
               </h3>

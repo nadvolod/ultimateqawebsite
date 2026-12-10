@@ -2,10 +2,24 @@ import type { Cta, CtaId, OfferId, PostFrontmatter } from '@/types'
 import { getTopic } from '@/data/topics'
 
 /**
- * The Substack publication's public URL, e.g. https://ultimateqa.substack.com.
- * Unset until the publication exists; newsletter forms render nothing without it.
+ * FLAG: the Substack publication does not exist yet. Leave NEXT_PUBLIC_SUBSTACK_URL unset.
+ * Newsletter forms render nothing until this is a real https URL. Placeholder hosts are treated as unset
+ * so a guess such as https://example.substack.com cannot ship a dead subscribe button.
  */
-export const NEWSLETTER_URL = process.env.NEXT_PUBLIC_SUBSTACK_URL ?? ''
+function liveHttpsUrl(value: string | undefined): string {
+  if (!value) return ''
+  try {
+    const url = new URL(value)
+    const host = url.hostname.toLowerCase()
+    const placeholder = host === 'example.com' || host.endsWith('.example.com') || host.includes('placeholder')
+    if (url.protocol !== 'https:' || placeholder) return ''
+    return value
+  } catch {
+    return ''
+  }
+}
+
+export const NEWSLETTER_URL = liveHttpsUrl(process.env.NEXT_PUBLIC_SUBSTACK_URL)
 
 /** Consulting lives on the Legacy Site until /consulting/ is migrated; the path stays the same after Cutover. */
 const CONSULTING_URL = 'https://ultimateqa.com/consulting/'

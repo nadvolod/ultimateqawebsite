@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { BlogEntry, GoalId } from '@/types'
 import { GOALS } from '@/data/goals'
-import { cn } from '@/lib/utils'
+import { cn, formatDate } from '@/lib/utils'
 import { CTAS } from '@/data/ctas'
 import { DraftBadge } from './DraftBadge'
 import { NewsletterForm } from './NewsletterForm'
@@ -16,17 +16,34 @@ export interface LibraryHit {
   topicName: string
 }
 
+export interface PublishedCard {
+  slug: string
+  title: string
+  dek: string
+  kicker: string
+}
+
+export interface NoteMyLifeCard {
+  slug: string
+  title: string
+  dek: string
+  date: string
+}
+
 interface MagazineProps {
   entries: BlogEntry[]
   /** Searched too, shown as a separate group below Blog results. */
   library: LibraryHit[]
+  /** Published library posts that are not already a Goal card, so /blog lists every published post. */
+  morePublished: PublishedCard[]
+  noteMyLife: NoteMyLifeCard[]
 }
 
 const goalName = (id: GoalId) => GOALS.find((g) => g.id === id)?.name ?? ''
 const matches = (q: string, ...fields: string[]) => fields.join(' ').toLowerCase().includes(q)
 
 /** /blog front page: masthead with search and Goal filters, then either the curated layout or filtered results. */
-export function Magazine({ entries, library }: MagazineProps) {
+export function Magazine({ entries, library, morePublished, noteMyLife }: MagazineProps) {
   const [goal, setGoal] = useState<GoalId | 'all'>('all')
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
@@ -36,6 +53,7 @@ export function Magazine({ entries, library }: MagazineProps) {
     [entries, goal, q]
   )
   const libraryResults = useMemo(() => (q ? library.filter((p) => matches(q, p.title, p.topicName)).slice(0, 8) : []), [library, q])
+  const noteResults = useMemo(() => (q ? noteMyLife.filter((p) => matches(q, p.title, p.dek)).slice(0, 8) : []), [noteMyLife, q])
   const showHome = goal === 'all' && !q
 
   const lead = entries.find((e) => e.placement === 'lead') ?? entries[0]
@@ -141,6 +159,8 @@ export function Magazine({ entries, library }: MagazineProps) {
               </section>
             )
           })}
+          <NoteMyLifeSection posts={noteMyLife} />
+          <MorePublished posts={morePublished} />
         </>
       ) : (
         <section aria-live="polite" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
@@ -176,6 +196,22 @@ export function Magazine({ entries, library }: MagazineProps) {
             ))}
           </ul>
 
+          {noteResults.length > 0 && (
+            <div className="mt-14">
+              <h2 className="font-display text-xl font-bold text-uqa-ink">Note My Life</h2>
+              <p className="mt-1 text-[15px] text-[#5b6272]">Updates about the app for keeping a life lesson so you do not learn it twice.</p>
+              <ul className="mt-3">
+                {noteResults.map((p) => (
+                  <li key={p.slug} className="border-b border-uqa-line">
+                    <Link href={`/blog/note-my-life/${p.slug}/`} className="block py-4 hover:text-uqa-deep-blue">
+                      <span className="font-medium text-uqa-ink">{p.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {libraryResults.length > 0 && (
             <div className="mt-14">
               <h2 className="font-display text-xl font-bold text-uqa-ink">From the engineering library</h2>
@@ -195,8 +231,8 @@ export function Magazine({ entries, library }: MagazineProps) {
         </section>
       )}
 
-      <section className="mx-auto grid max-w-7xl gap-6 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <NewsletterForm cta={CTAS.newsletter} variant="dark" />
+      <section className={cn('mx-auto grid max-w-7xl gap-6 px-4 py-24 sm:px-6 lg:px-8', CTAS.newsletter.href && 'lg:grid-cols-2')}>
+        {CTAS.newsletter.href ? <NewsletterForm cta={CTAS.newsletter} variant="dark" /> : null}
         <div className="flex flex-col rounded-[20px] border-[1.5px] border-uqa-line p-8 sm:p-10">
           <h2 className="font-display text-2xl font-bold text-uqa-ink">Looking for the technical articles?</h2>
           <p className="mt-3 text-[17px] leading-relaxed text-uqa-slate">
@@ -313,5 +349,79 @@ function ProblemPicker({ goal, onPick, recommended, count }: ProblemPickerProps)
         )}
       </div>
     </div>
+  )
+}
+
+function NoteMyLifeSection({ posts }: { posts: NoteMyLifeCard[] }) {
+  if (!posts.length) return null
+  return (
+    <section aria-labelledby="note-my-life" className="mx-auto max-w-7xl px-4 pt-[72px] sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-uqa-ink pb-3">
+        <h2 id="note-my-life" className="font-display text-3xl font-bold text-uqa-ink">
+          Note My Life
+        </h2>
+        <Link href="/blog/note-my-life/" className="py-2.5 text-[15px] font-semibold text-uqa-deep-blue hover:text-uqa-purple">
+          All updates
+        </Link>
+      </div>
+      <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-uqa-slate">
+        Nikolay&apos;s app for capturing a life lesson so you never learn the same one twice. Product updates from notemylife.com.
+      </p>
+      <div className="grid gap-x-10 md:grid-cols-3">
+        {posts.slice(0, 3).map((post) => (
+          <Link
+            key={post.slug}
+            href={`/blog/note-my-life/${post.slug}/`}
+            className="group block border-b border-uqa-line py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-uqa-sky"
+          >
+            <time dateTime={post.date} className="text-[13px] font-semibold text-uqa-deep-blue">
+              {formatDate(post.date)}
+            </time>
+            <span className="mt-2 block font-display text-[21px] font-bold leading-snug text-uqa-ink group-hover:text-uqa-deep-blue">
+              {post.title}
+            </span>
+            <span className="mt-2 block text-base leading-relaxed text-uqa-slate">{post.dek}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** Library posts that are not cross-listed under a Goal. Together with the Goal sections, this is every published post. */
+function MorePublished({ posts }: { posts: PublishedCard[] }) {
+  if (!posts.length) return null
+  return (
+    <section aria-labelledby="more-published" className="mx-auto max-w-7xl px-4 pt-[72px] sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-uqa-ink pb-3">
+        <h2 id="more-published" className="font-display text-3xl font-bold text-uqa-ink">
+          Also published
+        </h2>
+        <Link href="/library/" className="py-2.5 text-[15px] font-semibold text-uqa-deep-blue hover:text-uqa-purple">
+          Engineering library
+        </Link>
+      </div>
+      <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-uqa-slate">
+        The rest of the published articles, written for developers and QA teams.
+      </p>
+      <ul>
+        {posts.map((post) => (
+          <li key={post.slug} className="border-b border-uqa-line">
+            <Link
+              href={`/${post.slug}/`}
+              className="group grid gap-2 py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-uqa-sky md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10"
+            >
+              <span className="text-sm font-semibold text-uqa-purple">{post.kicker}</span>
+              <span>
+                <span className="block font-display text-[22px] font-bold leading-snug text-uqa-ink group-hover:text-uqa-deep-blue">
+                  {post.title}
+                </span>
+                <span className="mt-2 block text-base leading-relaxed text-uqa-slate">{post.dek}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "check:practice": "tsx scripts/check-practice-pages.ts",
-    "prebuild": "npm run check:practice"
+    "check:note-my-life": "tsx scripts/check-note-my-life.ts",
+    "prebuild": "npm run check:practice && npm run check:note-my-life"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
