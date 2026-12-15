@@ -9,9 +9,12 @@
     "lint": "next lint",
     "check:practice": "tsx scripts/check-practice-pages.ts",
     "check:note-my-life": "tsx scripts/check-note-my-life.ts",
-    "prebuild": "npm run check:practice && npm run check:note-my-life && npm run check:posts",
-    "test": "tsx --test scripts/**/*.test.ts",
-    "check:posts": "tsx scripts/check-migrated-posts.ts"
+    "prebuild": "npm run check:practice && npm run check:note-my-life && npm run check:posts && npm run check:routes",
+    "test": "tsx --test scripts/*.test.ts scripts/migrate/*.test.ts",
+    "check:posts": "tsx scripts/check-migrated-posts.ts",
+    "check:routes": "tsx scripts/check-legacy-routes.ts",
+    "migrate:routes": "tsx scripts/check-legacy-routes.ts --write",
+    "check:urls": "tsx scripts/check-legacy-urls.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",

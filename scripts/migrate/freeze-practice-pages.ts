@@ -91,7 +91,7 @@ async function localiseCss(css: string): Promise<string> {
 }
 
 async function freeze(page: (typeof PRACTICE_PAGES)[number]) {
-  const source = path.join(ARCHIVE, 'html/pages', `${page.archiveFile}.html`)
+  const source = path.join(ARCHIVE, 'html', page.archiveDir ?? 'pages', `${page.archiveFile}.html`)
   let html = await fs.readFile(source, 'utf8')
   const original = structureOf(html)
   const found = new Set(html.match(ASSET_URL) ?? [])

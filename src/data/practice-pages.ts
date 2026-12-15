@@ -7,10 +7,14 @@ export interface PracticePage {
   path: string
   key: string
   archiveFile: string
+  /** WordPress stored these two as Posts, but they are the targets the practice links and buttons open. */
+  archiveDir?: 'posts'
   forms?: number
 }
 
 export const PRACTICE_PAGES: PracticePage[] = [
+  { path: '/link-success/', key: 'link-success', archiveFile: 'link-success', archiveDir: 'posts' },
+  { path: '/button-success/', key: 'button-success', archiveFile: 'button-success', archiveDir: 'posts' },
   { path: '/automation/', key: 'automation', archiveFile: 'automation' },
   { path: '/automation/fake-pricing-page/', key: 'fake-pricing-page', archiveFile: 'fake-pricing-page' },
   { path: '/complicated-page/', key: 'complicated-page', archiveFile: 'complicated-page', forms: 3 },
