@@ -1,0 +1,26 @@
+{
+ "slug": "build-an-ai-system-that-reviews-your-code-yes-really",
+ "legacyId": 219141,
+ "sourceHash": "f6d1320287ad23f14b40cd411b7d81f76dede4e0d699723141beeb8c0a8213c0",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 0,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/build-an-ai-system-that-reviews-your-code-yes-really/00-Build-an-AI-system-for-code-review-2.webp": "f8c53827b3343c15"
+  },
+  "code": [],
+  "links": [
+   "https://github.com/nadvolod/ultimate-code-metrics",
+   "https://shiftsync.tricentis.com/events/from-pr-to-ai-review-building-a-multi-agent-code-review-system-116?utm_source=blog&utm_medium=post&utm_campaign=multi_agent_pr_review&utm_content=cta",
+   "https://shiftsync.tricentis.com/events/from-pr-to-ai-review-building-a-multi-agent-code-review-system-116?utm_source=blog&utm_medium=post&utm_campaign=multi_agent_pr_review&utm_content=final_cta"
+  ]
+ },
+ "exceptions": []
+}

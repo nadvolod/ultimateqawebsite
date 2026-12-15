@@ -2,6 +2,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import GithubSlugger from 'github-slugger'
+import type { Root } from 'mdast'
+import { toString } from 'mdast-util-to-string'
+import remarkGfm from 'remark-gfm'
+import remarkMdx from 'remark-mdx'
+import remarkParse from 'remark-parse'
+import { unified } from 'unified'
+import { visit } from 'unist-util-visit'
 import type { BlogEntry, Post, PostFrontmatter } from '@/types'
 import { BRIDGE_POSTS } from '@/data/goals'
 
@@ -31,7 +38,8 @@ function readDir(dir: string): Post[] {
 }
 
 function loadPosts(): Post[] {
-  if (cache) return cache
+  // `next dev` must see edits: MDX files are read from disk, so nothing invalidates this cache
+  if (cache && process.env.NODE_ENV === 'production') return cache
   // Note My Life files live beside posts so a root-level Legacy slug is never taken by an app update.
   cache = [...readDir('posts'), ...readDir('note-my-life'), ...(SHOW_DRAFTS ? readDir('drafts') : [])].sort((a, b) =>
     b.date.localeCompare(a.date)
@@ -98,52 +106,41 @@ export interface Heading {
   level: 2 | 3
 }
 
-/** Walk the MDX source outside code fences, calling `fn` for each line with its fence state. */
-function eachLine(body: string, fn: (line: string, index: number) => void) {
-  let inFence = false
-  body.split('\n').forEach((line, i) => {
-    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence
-    else if (!inFence) fn(line, i)
-  })
-}
-
-const plainText = (md: string) =>
-  md
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`]/g, '')
-    .replace(/\\([{}])/g, '$1')
-    .replace(/&lt;/g, '<')
-    .trim()
+const parse = (body: string) => unified().use(remarkParse).use(remarkGfm).use(remarkMdx).parse(body) as Root
 
 /** h2/h3 headings with the same ids rehype-slug will generate. */
 export function getHeadings(body: string): Heading[] {
   const slugger = new GithubSlugger()
   const headings: Heading[] = []
-  eachLine(body, (line) => {
-    const m = line.match(/^(#{2,6})\s+(.+)$/)
-    if (!m) return
-    const text = plainText(m[2])
+  visit(parse(body), 'heading', (node) => {
+    const text = toString(node)
     const id = slugger.slug(text)
-    if (m[1].length <= 3) headings.push({ id, text, level: m[1].length as 2 | 3 })
+    if (node.depth === 2 || node.depth === 3) headings.push({ id, text, level: node.depth })
   })
   return headings
 }
 
-/** Split the body at the h2 closest to `ratio` of its length, so a CTA can sit between sections. */
-export function splitBody(body: string, ratio = 0.4): [string, string] {
-  const lines = body.split('\n')
-  const target = body.length * ratio
-  let offset = 0
-  let best: { line: number; distance: number } | null = null
-  const offsets = lines.map((l) => (offset += l.length + 1) - l.length - 1)
-  eachLine(body, (line, i) => {
-    if (!/^##\s/.test(line) || offsets[i] < body.length * 0.15) return
-    // keep a legacy anchor that precedes the heading attached to it
-    const at = i >= 2 && /^<a id=/.test(lines[i - 2]) ? i - 2 : i
-    const distance = Math.abs(offsets[at] - target)
-    if (!best || distance < best.distance) best = { line: at, distance }
-  })
-  if (!best) return [body, '']
-  const { line } = best
-  return [lines.slice(0, line).join('\n'), lines.slice(line).join('\n')]
+/**
+ * Insert <OfferSlot /> near `ratio` of the way through: before the closest h2, else the closest h3,
+ * else between two paragraphs. Short Posts with nowhere sensible get it at the end.
+ */
+export function withOfferSlot(body: string, ratio = 0.4): string {
+  const nodes = parse(body).children
+  const start = (i: number) => nodes[i].position!.start.offset!
+  const isHeading = (i: number, depth: number) => {
+    const n = nodes[i]
+    return n.type === 'heading' && n.depth === depth
+  }
+  const usable = nodes.map((_, i) => i).filter((i) => i > 0 && start(i) >= body.length * 0.15 && start(i) <= body.length * 0.85)
+  const choices = [
+    usable.filter((i) => isHeading(i, 2)),
+    usable.filter((i) => isHeading(i, 3)),
+    usable.filter((i) => nodes[i].type === 'paragraph' && nodes[i - 1].type === 'paragraph'),
+  ].find((c) => c.length)
+  const slot = '<OfferSlot />'
+  if (!choices) return `${body}\n\n${slot}\n`
+  let at = choices.reduce((best, i) => (Math.abs(start(i) - body.length * ratio) < Math.abs(start(best) - body.length * ratio) ? i : best))
+  // keep Legacy anchors attached to the heading they precede
+  for (let prev = nodes[at - 1]; at > 1 && prev.type === 'mdxJsxFlowElement' && prev.name === 'a'; prev = nodes[at - 1]) at--
+  return `${body.slice(0, start(at))}${slot}\n\n${body.slice(start(at))}`
 }

@@ -9,7 +9,9 @@
     "lint": "next lint",
     "check:practice": "tsx scripts/check-practice-pages.ts",
     "check:note-my-life": "tsx scripts/check-note-my-life.ts",
-    "prebuild": "npm run check:practice && npm run check:note-my-life"
+    "prebuild": "npm run check:practice && npm run check:note-my-life && npm run check:posts",
+    "test": "tsx --test scripts/**/*.test.ts",
+    "check:posts": "tsx scripts/check-migrated-posts.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
@@ -17,6 +19,7 @@
     "framer-motion": "^11.15.0",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
+    "mdast-util-to-string": "^4.0.0",
     "next": "^15.1.0",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.0.0",
@@ -24,11 +27,15 @@
     "rehype-pretty-code": "^0.14.5",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
     "shiki": "^4.5.0",
-    "tailwind-merge": "^2.6.0"
+    "tailwind-merge": "^2.6.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
+    "@mixmark-io/domino": "^2.3.0",
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -39,6 +46,8 @@
     "eslint-config-next": "^15.1.0",
     "image-size": "^2.0.4",
     "postcss": "^8.4.49",
+    "remark-mdx": "^3.1.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.23.15",
     "turndown": "^7.2.4",

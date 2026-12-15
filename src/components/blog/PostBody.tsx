@@ -5,7 +5,9 @@ import rehypeSlug from 'rehype-slug'
 import rehypePrettyCode from 'rehype-pretty-code'
 import { Figure } from './Figure'
 import { YouTube } from './YouTube'
+import { Giphy } from './Giphy'
 import { getPost } from '@/lib/posts'
+import { practicePage } from '@/data/practice-pages'
 
 const LEGACY_ORIGIN = 'https://ultimateqa.com'
 const SITE_SECTIONS = new Set(['', 'blog', 'library'])
@@ -18,12 +20,15 @@ const SITE_SECTIONS = new Set(['', 'blog', 'library'])
 function resolveInternal(href: string): string {
   if (href.startsWith('#')) return href
   const first = href.split(/[?#]/)[0].split('/')[1] ?? ''
-  if (SITE_SECTIONS.has(first) || getPost(first)) return href
+  if (SITE_SECTIONS.has(first) || getPost(first) || practicePage(href.split(/[?#]/)[0])) return href
   return LEGACY_ORIGIN + href
 }
 
 const components = {
-  Figure,
+  Figure: (props: React.ComponentProps<typeof Figure>) => (
+    <Figure {...props} href={props.href?.startsWith('/') ? resolveInternal(props.href) : props.href} />
+  ),
+  Giphy,
   YouTube,
   a: ({ href = '', ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
     if (!href.startsWith('/') && !href.startsWith('#')) return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
@@ -37,12 +42,13 @@ const components = {
   ),
 }
 
-export function PostBody({ source }: { source: string }) {
+/** `offer` fills the <OfferSlot /> that withOfferSlot() placed; one compile keeps heading ids unique across it. */
+export function PostBody({ source, offer }: { source: string; offer?: React.ReactNode }) {
   if (!source.trim()) return null
   return (
     <MDXRemote
       source={source}
-      components={components}
+      components={{ ...components, OfferSlot: () => <>{offer}</> }}
       options={{
         mdxOptions: {
           remarkPlugins: [remarkGfm],

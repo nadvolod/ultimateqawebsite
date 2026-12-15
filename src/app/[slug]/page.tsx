@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getAllPosts, getBlogEntries, getHeadings, getPost, getPostsByTopic, splitBody } from '@/lib/posts'
+import { getAllPosts, getBlogEntries, getHeadings, getPost, getPostsByTopic, withOfferSlot } from '@/lib/posts'
 import { getTopic } from '@/data/topics'
 import { GOALS } from '@/data/goals'
 import { selectCtas } from '@/data/ctas'
@@ -63,13 +63,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   const headings = getHeadings(post.body)
   const ctas = selectCtas(post)
-  const [beforeOffer, afterOffer] = splitBody(post.body)
   return (
     <ArticleView
       post={post}
       headings={headings}
-      beforeOffer={beforeOffer}
-      afterOffer={afterOffer}
+      body={withOfferSlot(post.body)}
       midPost={ctas.midPost}
       endCta={ctas.end}
       related={readNext(post)}

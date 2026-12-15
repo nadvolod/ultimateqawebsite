@@ -22,16 +22,15 @@ export interface RelatedLink {
 export function ArticleView({
   post,
   headings,
-  beforeOffer,
-  afterOffer,
+  body,
   midPost,
   endCta,
   related,
 }: {
   post: Post
   headings: Heading[]
-  beforeOffer: string
-  afterOffer: string
+  /** MDX source containing one <OfferSlot /> */
+  body: string
   midPost: Cta[]
   endCta: Cta
   related: RelatedLink[]
@@ -139,11 +138,7 @@ export function ArticleView({
           )}
 
           <div className="prose-post">
-            <PostBody source={beforeOffer} />
-            {midPost.map((cta) => (
-              <OfferCta key={cta.id} cta={cta} />
-            ))}
-            <PostBody source={afterOffer} />
+            <PostBody source={body} offer={midPost.map((cta) => <OfferCta key={cta.id} cta={cta} />)} />
           </div>
 
           <div className="mt-14">

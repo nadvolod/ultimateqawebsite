@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getHeadings, getNoteMyLifePost, getNoteMyLifePosts, splitBody } from '@/lib/posts'
+import { getHeadings, getNoteMyLifePost, getNoteMyLifePosts, withOfferSlot } from '@/lib/posts'
 import { selectCtas } from '@/data/ctas'
 import { ArticleView } from '@/components/blog/ArticleView'
 import { canonicalUrl } from '@/lib/seo'
@@ -35,7 +35,6 @@ export default async function NoteMyLifePostPage({ params }: { params: Promise<{
   const post = getNoteMyLifePost((await params).slug)
   if (!post) notFound()
   const ctas = selectCtas(post)
-  const [beforeOffer, afterOffer] = splitBody(post.body)
   const related = getNoteMyLifePosts()
     .filter((other) => other.slug !== post.slug)
     .slice(0, 3)
@@ -45,8 +44,7 @@ export default async function NoteMyLifePostPage({ params }: { params: Promise<{
     <ArticleView
       post={post}
       headings={getHeadings(post.body)}
-      beforeOffer={beforeOffer}
-      afterOffer={afterOffer}
+      body={withOfferSlot(post.body)}
       midPost={ctas.midPost}
       endCta={ctas.end}
       related={related}

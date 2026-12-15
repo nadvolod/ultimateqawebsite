@@ -5,7 +5,7 @@ seoTitle: "Top 17 Automated Testing Best Practices (Supported By Data)"
 date: "2023-06-06T14:41:34Z"
 modified: "2024-03-19T00:08:07Z"
 topic: "test-automation"
-image: "/blog/automation-patterns-antipatterns/00-4.png"
+image: "/blog/automation-patterns-antipatterns/00-4.webp"
 legacyId: 5903
 legacyCategories: ["automation-best-practices","test-automation"]
 ---
@@ -14,23 +14,23 @@ In the fast-paced world of software development, ensuring high-quality products 
 
 **Using a combination of these patterns customers have:**
 
-[✅](https://emojikeyboard.org/copy/White_Heavy_Check_Mark_Emoji_%E2%9C%85?utm_source=extlink) [Reduced test execution time by 66%](https://devops.com/4-steps-to-achieve-a-66-reduction-in-test-run-time/) (Check out [Atomic Automated Tests](/automation-patterns-antipatterns/#Best_Practice_Tests_Should_Be_Atomic) and [Parallelization](/automation-patterns-antipatterns/#Tests_Should_Run_In_Parallel))
+[✅](https://emojikeyboard.org/copy/White_Heavy_Check_Mark_Emoji_%E2%9C%85?utm_source=extlink) [Reduced test execution time by 66%](https://devops.com/4-steps-to-achieve-a-66-reduction-in-test-run-time/) (Check out [Atomic Automated Tests](/automation-patterns-antipatterns/#Best_Practice_Tests_Should_Be_Atomic) and [Parallelization](/automation-patterns-antipatterns/#Tests_Should_Run_In_Parallel))
 
-[✅](https://emojikeyboard.org/copy/White_Heavy_Check_Mark_Emoji_%E2%9C%85?utm_source=extlink) [Improved test run time by 34%](https://saucelabs.com/blog/1-simple-trick-to-massively-improve-automation-efficiency) by optimizing only 2 element commands!
+[✅](https://emojikeyboard.org/copy/White_Heavy_Check_Mark_Emoji_%E2%9C%85?utm_source=extlink) [Improved test run time by 34%](https://saucelabs.com/blog/1-simple-trick-to-massively-improve-automation-efficiency) by optimizing only 2 element commands!
 
-[✅](https://emojikeyboard.org/copy/White_Heavy_Check_Mark_Emoji_%E2%9C%85?utm_source=extlink) [Made a test 560% faster](https://saucelabs.com/blog/how-to-optimize-a-test-and-make-it-560-percent-faster)
+[✅](https://emojikeyboard.org/copy/White_Heavy_Check_Mark_Emoji_%E2%9C%85?utm_source=extlink) [Made a test 560% faster](https://saucelabs.com/blog/how-to-optimize-a-test-and-make-it-560-percent-faster)
 
 **Even better:**
 
-Another Selenium design pattern helped this client **execute 30,000 tests a week with a 96% pass rate:**
+Another Selenium design pattern helped this client **execute 30,000 tests a week with a 96% pass rate:**
 
-<Figure src="/blog/automation-patterns-antipatterns/02-96-pass-rate.png" width="2560" height="849" alt="" caption="This is what quality automation looks like!" />
+<Figure src="/blog/automation-patterns-antipatterns/01-96-pass-rate.webp" width="1600" height="531" alt="" caption="This is what quality automation looks like!" />
 
 **Here’s another one:**
 
-In about four hours a customer was able to take a very simple test, detach it from their complicated framework, and 
+In about four hours a customer was able to take a very simple test, detach it from their complicated framework, and
 
-✅ decrease the test case execution time by 60%, 
+✅ decrease the test case execution time by 60%,
 
 ✅ decrease the number of unnecessary Selenium commands by 87% (from >160 calls to 21 😁),
 
@@ -44,7 +44,7 @@ You might be asking, “What gives me the credibility to recommend automated tes
 
 First, I do it out of the desire to help the community learn from my mistakes and my own experiences. I have no funding or affiliations with any agency that would pay me to argue in one direction or another.
 
-Second, as of the end of 2019, I work as part of a team of Solution Architects. There are about 8 of us and we have close to **100 years of combined test automation experience!**
+Second, as of the end of 2019, I work as part of a team of Solution Architects. There are about 8 of us and we have close to **100 years of combined test automation experience!**
 
 Most of these automated testing best practices we have been following for years, as we learned them independently from other luminaries. And we agree on most ideas here, especially the automated testing best practices to avoid.
 
@@ -52,39 +52,37 @@ Most of these automated testing best practices we have been following for years,
 
 Finally, if that’s not enough, as a Solutions Architect, I work with about a dozen clients every single year. And probably a hundred different automation engineers. Through every interaction, I see what works and what doesn’t. I mean we run over 3 Million tests per day! We have the data!
 
-That’s when I come to this post and document it for you. So that you **avoid the automated testing worst practices** and **follow the automated testing best practices.** 
+That’s when I come to this post and document it for you. So that you **avoid the automated testing worst practices** and **follow the automated testing best practices.**
 
 So enjoy and take this seriously, this ain’t no bs 😎
 
-<a id="automated-testing-best-practices" />
-
 ## Automated Testing Best Practices
+
+<a id="Best_Practice_Tests_Should_Be_Atomic" />
 
 <a id="atomic" />
 
 ### Best Practice: Tests Should Be Atomic
 
-<Figure src="/blog/automation-patterns-antipatterns/04-post-images-3.jpg" width="1920" height="1080" alt="one of the automated testing patterns is that testing should be atomic" />
+<Figure src="/blog/automation-patterns-antipatterns/02-post-images-3.webp" width="1600" height="900" alt="one of the automated testing patterns is that testing should be atomic" />
 
-<a id="what-is-an-atomic-automated-test" />
+#### What is an atomic automated test?
 
-#### **What is an atomic automated test?**
+An automated atomic test (AAT) is one that tests only a single feature or component. AAT have very few UI interactions and typically touch a maximum of two screens. The “typical” UI end-to-end tests break the AAT pattern.
 
-An automated atomic test (AAT) is one that tests only a single feature or component. AAT have very few UI interactions and typically touch a maximum of two screens. The “typical” UI end-to-end tests break the AAT pattern.
+Furthermore, AATs meet several requirements of [good tests as specified by Kent Beck](https://github.com/nadvolod/testing-best-practices/blob/main/README.md#what-is-a-good-test-1)
 
-Furthermore, AATs meet several requirements of [good tests as specified by Kent Beck](https://github.com/nadvolod/testing-best-practices/blob/main/README.md#what-is-a-good-test-1)
+✅ Isolated
 
-✅ Isolated
+✅ Composable
 
-✅ Composable
-
-✅ Fast
+✅ Fast
 
 As an aside, this concept is already well understood in unit and integration tests, but UI tests continue to lag behind.
 
 A good rule of thumb that I use on my teams is:
 
-> Automated acceptance test **should not** run longer than **30 sec** on your local resources
+> Automated acceptance test **should not** run longer than **30 sec** on your local resources
 
 Here are some examples of atomic GUI tests:
 
@@ -115,15 +113,11 @@ public void ShouldNotBeAbleToLoginWithLockedOutUser()
 }
 ```
 
-<a id="500-reduction-in-test-suite-execution-time-case-study" />
-
 #### 500% Reduction in Test Suite Execution Time (Case Study)
 
-In a recent case study, we found that 18 long end to end tests ran in **~20 min**. Using a much larger suite of 180 **atomic** tests, with the same exact code coverage, running in parallel, we were able to decrease the entire suite execution time to **~4min**.
+In a recent case study, we found that 18 long end to end tests ran in **~20 min**. Using a much larger suite of 180 **atomic** tests, with the same exact code coverage, running in parallel, we were able to decrease the entire suite execution time to **~4min**.
 
-<Figure src="/blog/automation-patterns-antipatterns/06-2019-02-08-0937.png" width="508" height="542" alt="atomic vs non-atomic tests" />
-
-<a id="advantages-of-atomic-tests" />
+<Figure src="/blog/automation-patterns-antipatterns/03-2019-02-08-0937.webp" width="508" height="542" alt="atomic vs non-atomic tests" />
 
 #### Advantages of atomic tests
 
@@ -133,7 +127,7 @@ First, writing atomic tests allows you to fail fast and fail early. This implies
 
 **2\. Atomic tests decrease flaky behavior**
 
-> Tests that complete in 2 minutes or less are **twice as likely to pass** as tests lasting longer than two minutes. In other words, **the longer a test takes to run, the more likely it is to fail**
+> Tests that complete in 2 minutes or less are **twice as likely to pass** as tests lasting longer than two minutes. In other words, **the longer a test takes to run, the more likely it is to fail**
 > 
 > [https://info.saucelabs.com/sauce-labs-continuous-testing-benchmark-report-M.html](https://info.saucelabs.com/sauce-labs-continuous-testing-benchmark-report-M.html)
 
@@ -148,7 +142,7 @@ Here’s an example:
 5.  Search for an article
 6.  Assert that the article exists
 
-For UI automation, **every single step is a chance for something to go wrong…**
+For UI automation, **every single step is a chance for something to go wrong…**
 
 A locator may have changed, the interaction mechanism may have changed, your synchronization strategy may be broken, and so on.
 
@@ -164,7 +158,7 @@ Finally, another great benefit of writing atomic tests is that they will run qui
 
 **How I got a 98% performance enhancement in test execution speed with a single change?**
 
-<Figure src="/blog/automation-patterns-antipatterns/08-2019-02-13-1559.png" width="2098" height="680" alt="automated testing best practices atomic tests" caption="98% improvement in average test case execution time by having atomic, parallel tests" />
+<Figure src="/blog/automation-patterns-antipatterns/04-2019-02-13-1559.webp" width="1600" height="519" alt="automated testing best practices atomic tests" caption="98% improvement in average test case execution time by having atomic, parallel tests" />
 
 In the scenario above, I had a suite of 18 end-to-end tests that were NOT atomic and were not running in parallel.
 
@@ -178,11 +172,11 @@ Ran them in parallel and decreased the average time of test case to 1.76s from 8
 
 By the way, I have seen automated tests that take 30 – 90 minutes to execute. These tests are extremely annoying to run because they take so long. Even worse, I’ve never seen such a test produce valuable feedback in my entire career. Only false positives.
 
-> Are you having errors in your Selenium automation code? Maybe [this post of the Most Common Selenium Errors can help you](/common-selenium-webdriver-errors-fix/).
+> Are you having errors in your Selenium automation code? Maybe [this post of the Most Common Selenium Errors can help you](/common-selenium-webdriver-errors-fix/).
 
 * * *
 
-## Find out how our clients are running automation 66% faster!   Get your Free framework assessment.
+## Find out how our clients are running automation 66% faster! Get your Free framework assessment.
 
 [**See if you qualify**](https://forms.clickup.com/2314027/f/26ktb-6387/56LKNUZ9BDYXSC73SY)
 
@@ -190,27 +184,23 @@ By the way, I have seen automated tests that take 30 – 90 minutes to execute. 
 
 * * *
 
-<a id="case-study-of-amazing-automation" />
-
 #### Case Study of Amazing Automation:
 
-<Figure src="/blog/automation-patterns-antipatterns/10-96-pass-rate-1080x358.png" width="1080" height="358" alt="automated testing best practices example" />
+<Figure src="/blog/automation-patterns-antipatterns/05-96-pass-rate-1080x358.webp" width="1600" height="531" alt="automated testing best practices example" />
 
 **Break down:**
 
 [✅](https://emojipedia.org/white-heavy-check-mark/)30,000 tests/week
 
-[✅](https://emojipedia.org/white-heavy-check-mark/)**96%** pass rate
+[✅](https://emojipedia.org/white-heavy-check-mark/)**96%** pass rate
 
-[✅](https://emojipedia.org/white-heavy-check-mark/)Average test run time: **30 sec** (In the cloud!)
+[✅](https://emojipedia.org/white-heavy-check-mark/)Average test run time: **30 sec** (In the cloud!)
 
-[✅](https://emojipedia.org/white-heavy-check-mark/)The average number of Selenium commands per test: **&lt;30**
+[✅](https://emojipedia.org/white-heavy-check-mark/)The average number of Selenium commands per test: **&lt;30**
 
-Ummm, yea. That’s what atomic tests will do [🔥🔥](https://emojipedia.org/fire/)[👏👏](https://emojipedia.org/clapping-hands-sign/)
+Ummm, yea. That’s what atomic tests will do [🔥🔥](https://emojipedia.org/fire/)[👏👏](https://emojipedia.org/clapping-hands-sign/)
 
 By The Way, Atomic tests are covered in depth in the article below 👇👇
-
-[https://ultimateqa.staging.wpmudev.host/automated-atomic-tests/embed/#?secret=xodcHjzq4e#?secret=OKBFnpeVX9](https://ultimateqa.staging.wpmudev.host/automated-atomic-tests/embed/#?secret=xodcHjzq4e#?secret=OKBFnpeVX9)
 
 <a id="break-up-tests" />
 
@@ -281,13 +271,11 @@ This is the best practice approach. You tested the checkout process without usin
 
 Using an API is extremely fast… A web request can execute in like 100 ms.
 
-This means that **steps 1,2,4 can take less than one second to execute**. The only other step you will need to do is to finish the checkout process.
+This means that **steps 1,2,4 can take less than one second to execute**. The only other step you will need to do is to finish the checkout process.
 
 **It gets better:**
 
 Using an API is much more robust than using a UI for test steps. As a result, you will drastically decrease test flakiness in your UI automation.
-
-<a id="how-to-control-app-state-using-javascript" />
 
 #### How To Control App State Using JavaScript?
 
@@ -297,7 +285,7 @@ So how do we remove this from our test so that our test can be atomic?
 
 **Here’s one example:**
 
-<Figure src="/blog/automation-patterns-antipatterns/12-Screenshot-at-May-12-14-17-14.png" width="1208" height="644" alt="" caption="Page with a login screen" />
+<Figure src="/blog/automation-patterns-antipatterns/06-Screenshot-at-May-12-14-17-14.webp" width="1208" height="644" alt="" caption="Page with a login screen" />
 
 1\. We execute some JavaScript with our automation framework like this:
 
@@ -328,15 +316,13 @@ public void ShouldBeAbleToCheckOutWithItems()
 }
 ```
 
-Notice how the test only has **one UI action and one assertion**…
+Notice how the test only has **one UI action and one assertion**…
 
 That’s a sign of an atomic test in UI automation.
 
 **Here’s a tutorial that shows you how to create an atomic test by controlling the state of the UI using JS.**
 
 https://www.youtube.com/embed/wOnjvh7EB8s?feature=oembedHow to bypass a login mechanism using JavaScript injection
-
-<a id="how-to-coordinate-api-and-ui-interactions-in-one-test" />
 
 #### How To Coordinate API and UI Interactions In One Test?
 
@@ -379,8 +365,6 @@ So what can you do?
 
 **You have two options:**
 
-<a id="1-work-with-developers-to-make-the-application-more-testable" />
-
 ##### 1\. Work with Developers to make the application more testable
 
 Yes, you should work with the developers to make your application more testable. Not being able to easily test your application is a sign of poor development practices.
@@ -413,7 +397,7 @@ Or if the company culture doesn’t allow you to…
 
 Then just don’t automate something that won’t provide value. I know that your manager asked you to automate it…
 
-However, we are the automation engineers. **We are the professionals**.
+However, we are the automation engineers. **We are the professionals**.
 
 We must decide what to automate and not to automate based on our understanding of application requirements.
 
@@ -437,7 +421,7 @@ He does a better job explaining professionalism than I ever could 🙂
 
 * * *
 
-<a id="tests-should-run-in-parallel" />
+<a id="Tests_Should_Run_In_Parallel" />
 
 ### Tests Should Run In Parallel
 
@@ -447,21 +431,15 @@ Other than deleting tests from the suite, there’s nothing else that can achiev
 
 However, parallelization is not so easy to achieve and has four mandatory requirements.
 
-<a id="1-your-tests-cannot-use-the-static-keyword" />
-
 #### 1\. Your tests cannot use the static keyword
 
 It’s actually a bit more complex than simply not using static. If you have objects that are static and that store state, then you will not be able to run in parallel. This is more technically correct. However, thread-safety is hard and it’s better to simply avoid this keyword with anything mutable.
 
 I worked with a client that wanted to speed up their test suite execution time by running in parallel. After looking at their suite, they used a static WebDriver. This means that their tests cannot run in parallel without heavy refactoring.
 
-<a id="2-tests-must-be-autonomous" />
-
 #### 2\. Tests must be autonomous
 
 Don’t link your tests together. There is no good reason for it. If you want to speed up your test suite execution time then parallelize, quarantine, break up giant tests.
-
-<a id="3-just-in-time-data-management" />
 
 #### 3\. Just-in time data management
 
@@ -481,8 +459,6 @@ In my point of view, that’s a mistake. This is a tried and true pattern that w
 
 Our team of SAs all follow this pattern and have not had to deviate away from it for any reason. It’s easy and it works. No reason to complicate anything or reinvent the wheel.
 
-<a id="a-good-page-object-pattern" />
-
 #### A Good Page Object Pattern:
 
 1.  The page object class has a great name that tells us exactly what the HTML page or HTML component does
@@ -490,8 +466,6 @@ Our team of SAs all follow this pattern and have not had to deviate away from it
 3.  Properties and methods live in a single class
 4.  The page object exposes only methods that an end-user would use to interact with the HTML
 5.  A page object doesn’t need to be an entire HTML page, it can be a small component as well
-
-<a id="examples-of-good-page-objects" />
 
 #### Examples of good page objects
 
@@ -567,13 +541,11 @@ public class ProductsPage : BasePage
 }
 ```
 
-<a id="1-the-page-object-class-has-a-great-name-that-tells-us-exactly-what-the-html-page-or-html-component-does" />
-
 ##### 1\. The page object class has a great name that tells us exactly what the HTML page or HTML component does
 
 If you cannot name your page object so that it’s 100% clear what’s inside of that page object, then it’s likely your page object does too much.
 
-What does this page object do **SauceDemoLoginPage**? What methods will be exposed for a user to interact with the HTML?
+What does this page object do **SauceDemoLoginPage**? What methods will be exposed for a user to interact with the HTML?
 
 ```csharp
 using System.Reflection;
@@ -618,37 +590,31 @@ namespace Web.Tests.Pages
 
 Are you surprised by what’s inside of this class? Probably not.
 
-<a id="2-the-page-class-contains-methods-to-interact-with-the-html-page-or-component" />
-
 ##### 2\. The page class contains methods to interact with the HTML page or component
 
 The only public methods that are allowed in your page objects are those that an end-user can perform to your web application.
 
-<Figure src="/blog/automation-patterns-antipatterns/14-Screen-Shot-2019-10-24-at-8-19-56-AM.png" width="810" height="610" alt="sauce demo login page" caption="sauce demo login page" />
+<Figure src="/blog/automation-patterns-antipatterns/07-Screen-Shot-2019-10-24-at-8-19-56-AM.webp" width="810" height="610" alt="sauce demo login page" caption="sauce demo login page" />
 
-On this HTML page, the only two actions that an end-user can perform are **Open()** and **Login()**
+On this HTML page, the only two actions that an end-user can perform are **Open()** and **Login()**
 
-The user cannot **ConnectToSQL(),** **OpenExcel()**, **ReadPDF().** Hence, such actions should never be found in your automated UI tests.
-
-<a id="3-page-objects-should-directly-store-properties-and-methods-or-be-composed-of-objects-that-expose-access" />
+The user cannot **ConnectToSQL(),** **OpenExcel()**, **ReadPDF().** Hence, such actions should never be found in your automated UI tests.
 
 ##### 3\. Page objects should directly store properties and methods or be composed of objects that expose access
 
-Page objects should allow us the capability to interact with the application through a single interface, the page object. This means that if we want to interact with the login page, we interact with it through `SauceDemoLoginPage` class.
+Page objects should allow us the capability to interact with the application through a single interface, the page object. This means that if we want to interact with the login page, we interact with it through `SauceDemoLoginPage` class.
 
-For example, we might want to login `SauceDemoLoginPage.Login("username", "password");`
+For example, we might want to login `SauceDemoLoginPage.Login("username", "password");`
 
 What we want to avoid happening is for all the locators to live in a separate class for example. This makes the code more complicated unnecessarily. Although there are many articles claiming that separating methods from properties for a page object helps to maintain Single Responsibility Principle, that’s actually not correct. The SRP is viewed from the actor who can cause a change to our code. Technically, there is only a single actor that can ever break our class, the Developer. There is no other actor that will solely modify HTML elements without modifying the HTML page.
 
-In conclusion, avoid separating out locators from methods for a page object. It’s over-optimization. However, a page may be composed of multiple components that are relevant to that page object. 
-
-<a id="4-the-page-object-exposes-only-methods-that-an-end-user-would-use-to-interact-with-the-html" />
+In conclusion, avoid separating out locators from methods for a page object. It’s over-optimization. However, a page may be composed of multiple components that are relevant to that page object.
 
 ##### 4\. The page object exposes only methods that an end-user would use to interact with the HTML
 
-On this HTML page, the only two actions that an end-user can perform are **Open()** and **Login()**
+On this HTML page, the only two actions that an end-user can perform are **Open()** and **Login()**
 
-The user cannot **ConnectToSQL(),** **OpenExcel()**, **ReadPDF().** Hence, such actions should never be found in your automated UI tests.
+The user cannot **ConnectToSQL(),** **OpenExcel()**, **ReadPDF().** Hence, such actions should never be found in your automated UI tests.
 
 <a id="5-a-page-object-doesn-t-need-to-be-an-entire-html-page-it-can-be-a-small-component-as-well" />
 
@@ -681,17 +647,13 @@ Here’s a video tutorial on Page Objects where I tackle this topic in depth
 
 * * *
 
-<a id="front-door-first-principle" />
-
 ### Front Door First Principle
 
 > Objects have several kinds of interfaces. There is the “public” interface that clients are expected to use and there may also be a “private” interface that only close friends should use. Many objects also have an “outgoing interface” consisting of the used part of the interfaces of any objects on which they depend.
 > 
-> The types of interfaces we use has an influence on the robustness of our tests. The use of [Back Door Manipulation](http://xunitpatterns.com/Back%20Door%20Manipulation.html) *(page X)* to set up the fixture or verify the expected outcome or a test can result in [*Overcoupled Software*](http://xunitpatterns.com/Fragile%20Test.html#Overcoupled%20Software) *(see Fragile Test on page X)* that needs more frequent test maintenance. Overuse of [Behavior Verification](http://xunitpatterns.com/Behavior%20Verification.html) *(page X)* and [Mock Objects](http://xunitpatterns.com/Mock%20Object.html) *(page X)* can result in [*Overspecified Software*](http://xunitpatterns.com/Fragile%20Test.html#Overspecified%20Software) *(see Fragile Test)* and tests that are more brittle and that may discourage developers from doing desirable refactorings.
+> The types of interfaces we use has an influence on the robustness of our tests. The use of [Back Door Manipulation](http://xunitpatterns.com/Back%20Door%20Manipulation.html) *(page X)* to set up the fixture or verify the expected outcome or a test can result in [*Overcoupled Software*](http://xunitpatterns.com/Fragile%20Test.html#Overcoupled%20Software) *(see Fragile Test on page X)* that needs more frequent test maintenance. Overuse of [Behavior Verification](http://xunitpatterns.com/Behavior%20Verification.html) *(page X)* and [Mock Objects](http://xunitpatterns.com/Mock%20Object.html) *(page X)* can result in [*Overspecified Software*](http://xunitpatterns.com/Fragile%20Test.html#Overspecified%20Software) *(see Fragile Test)* and tests that are more brittle and that may discourage developers from doing desirable refactorings.
 > 
-> When all choices are equally effective we should use [round trip tests](http://xunitpatterns.com/round%20trip%20test.html) to test our [system under test (SUT)](http://xunitpatterns.com/SUT.html). To do this, we test an object through it’s public interface and use [State Verification](http://xunitpatterns.com/State%20Verification.html) *(page X)* to determine whether it behaved correctly. If this is not sufficient to accurately describe the expected behavior we can make our tests [layer-crossing tests](http://xunitpatterns.com/layer-crossing%20test.html) and use [Behavior Verification](http://xunitpatterns.com/Behavior%20Verification.html) to verify the calls the [SUT](http://xunitpatterns.com/SUT.html) makes to [depended-on components (DOCs)](http://xunitpatterns.com/DOC.html). If we must replace a slow or unavailable [DOC](http://xunitpatterns.com/DOC.html) with a faster [Test Double](http://xunitpatterns.com/Test%20Double.html) *(page X)*, using a [Fake Object](http://xunitpatterns.com/Fake%20Object.html) *(page X)* is preferable because it encodes fewer assumptions into the test (the only assumption being that the component that the [Fake Object](http://xunitpatterns.com/Fake%20Object.html) replaces is actually needed.)[XUnit Patterns](http://xunitpatterns.com/Principles%20of%20Test%20Automation.html#Use%20the%20Front%20Door%20First)
-
-<a id="best-practice-tests-should-be-under-30-sec-on-your-local-resources" />
+> When all choices are equally effective we should use [round trip tests](http://xunitpatterns.com/round%20trip%20test.html) to test our [system under test (SUT)](http://xunitpatterns.com/SUT.html). To do this, we test an object through it’s public interface and use [State Verification](http://xunitpatterns.com/State%20Verification.html) *(page X)* to determine whether it behaved correctly. If this is not sufficient to accurately describe the expected behavior we can make our tests [layer-crossing tests](http://xunitpatterns.com/layer-crossing%20test.html) and use [Behavior Verification](http://xunitpatterns.com/Behavior%20Verification.html) to verify the calls the [SUT](http://xunitpatterns.com/SUT.html) makes to [depended-on components (DOCs)](http://xunitpatterns.com/DOC.html). If we must replace a slow or unavailable [DOC](http://xunitpatterns.com/DOC.html) with a faster [Test Double](http://xunitpatterns.com/Test%20Double.html) *(page X)*, using a [Fake Object](http://xunitpatterns.com/Fake%20Object.html) *(page X)* is preferable because it encodes fewer assumptions into the test (the only assumption being that the component that the [Fake Object](http://xunitpatterns.com/Fake%20Object.html) replaces is actually needed.)[XUnit Patterns](http://xunitpatterns.com/Principles%20of%20Test%20Automation.html#Use%20the%20Front%20Door%20First)
 
 ### Best Practice: Tests should be under 30 sec on your local resources
 
@@ -713,8 +675,6 @@ To accomplish a requirement of fast builds. You need small, fast tests, running 
 
 * * *
 
-<a id="automated-testing-best-practices-video" />
-
 ### Automated Testing Best Practices Video
 
 If you like video format, I recorded a video presentation of the most important automation best practices that I could pack in 60 minutes. I include lost of code examples.
@@ -723,15 +683,13 @@ If you like video format, I recorded a video presentation of the most important 
 
 * * *
 
-<a id="not-automated-testing-best-practices" />
-
 ## Not! Automated Testing Best Practices
 
 Our industry pretty much sucks as a whole. The majority of us have no clue how to do test automation well.
 
-For example, look at this analysis of **2 Billion Tests** from all over the globe:
+For example, look at this analysis of **2 Billion Tests** from all over the globe:
 
-<Figure src="/blog/automation-patterns-antipatterns/16-pass-rate.png" width="1206" height="500" alt="average test pass rate" />
+<Figure src="/blog/automation-patterns-antipatterns/08-pass-rate.webp" width="1206" height="500" alt="average test pass rate" href="https://saucelabs.com/news/sauce-labs-announces-results-of-inaugural-continuous-testing-benchmark-report" />
 
 How disappointing is that?
 
@@ -747,7 +705,7 @@ It’s because of these anti-patterns below…
 
 * * *
 
-## Find out how our clients are running automation 66% faster!   Get your Free framework assessment.
+## Find out how our clients are running automation 66% faster! Get your Free framework assessment.
 
 [**See if you qualify**](https://forms.clickup.com/2314027/f/26ktb-6387/56LKNUZ9BDYXSC73SY)
 
@@ -769,9 +727,7 @@ Don’t want to listen to me and the other six test automation experts? Here is 
 
 > If all you need is a testing tool for driving a mouse and a keyboard, don’t use Cucumber. There are other tools that are designed to do this with far less abstraction and typing overhead than Cucumber.Aslak Hellesøy, creator of Cucumber
 
-I shouldn’t have to say any more. I pray that this is enough to help you reconsider your decision 🙏. And save your test automation project from certain death 🙏. However, [you can read about why that’s the case](/automation-patterns-antipatterns/#bdd).
-
-<a id="using-aftereach-or-afterall-hooks-for-test-clean-up" />
+I shouldn’t have to say any more. I pray that this is enough to help you reconsider your decision 🙏. And save your test automation project from certain death 🙏. However, [you can read about why that’s the case](/automation-patterns-antipatterns/#bdd).
 
 ### Using afterEach or afterAll hooks for test clean up
 
@@ -783,15 +739,13 @@ This best practice came from Gleb Bahmutov ([Cypress.io best practices](https://
 
 * * *
 
-<a id="tests-must-not-rely-on-outcome-of-previous-tests" />
-
 ### Tests must not rely on outcome of previous tests
 
 This automation anti-pattern is one of the worst that we can ever make. Let’s imagine that we have test B that relies on the outcome of test A. If test A fails then test B will also fail. However, test B will fail simply because it didn’t get the appropriate state from test A. Not because of an actual bug.
 
 Furthermore, creating this anti-pattern will make parallelization impossible. Without parallelization, an automation project cannot succeed.
 
-Here is some more [documentation from Cypress](https://docs.cypress.io/guides/references/best-practices.html#Organizing-Tests-Logging-In-Controlling-State)
+Here is some more [documentation from Cypress](https://docs.cypress.io/guides/references/best-practices.html#Organizing-Tests-Logging-In-Controlling-State)
 
 * * *
 
@@ -818,7 +772,7 @@ SauceJsExecutor.LogMessage($"{MethodBase.GetCurrentMethod().Name} success");
 
 **It gets better:**
 
-The right way to solve this problem is to encapsulate all of the steps into a method called *Login()*.
+The right way to solve this problem is to encapsulate all of the steps into a method called *Login()*.
 
 Now, it doesn’t matter if we have to add logging, add an extra field, remove a field and so on. There will be a single place to update the Login steps, in the Login() method. Take a look below.
 
@@ -851,7 +805,7 @@ There are very few automation anti-patterns that will kill an automation program
 
 > There are very few automation anti-patterns that will kill an automation program faster than using UI automation to try and test everything.
 
-<Figure src="/blog/automation-patterns-antipatterns/18-achievement-business-coffee-6307-1080x720.jpg" width="1080" height="720" alt="automating less is better than automating more tests" />
+<Figure src="/blog/automation-patterns-antipatterns/09-achievement-business-coffee-6307-1080x720.webp" width="1600" height="1067" alt="automating less is better than automating more tests" />
 
 [Image source](https://www.pexels.com/photo/less-is-more-6307/)
 
@@ -861,41 +815,39 @@ More automation is not necessarily better. I would argue that for an organizatio
 
 I’m super lucky that I get to consult and work with clients all over the world. So I’ve seen all sorts of organizations.
 
-<Figure src="/blog/automation-patterns-antipatterns/20-2018-09-28-1213.png" width="1904" height="640" alt="lots of UI tests" caption="An organization that ran 123K UI tests in 7 days" />
+<Figure src="/blog/automation-patterns-antipatterns/10-2018-09-28-1213.webp" width="1600" height="538" alt="lots of UI tests" caption="An organization that ran 123K UI tests in 7 days" />
 
-This organization has executed **123K automated UI tests in 7 days!**
+This organization has executed **123K automated UI tests in 7 days!**
 
 **Here’s the kicker:**
 
-Take a look at this graph and how **only 15% of the tests passed**.
+Take a look at this graph and how **only 15% of the tests passed**.
 
-<Figure src="/blog/automation-patterns-antipatterns/22-2018-09-28-1216.png" width="1914" height="644" alt="very low passing rate" caption="the very low passing rate" />
+<Figure src="/blog/automation-patterns-antipatterns/11-2018-09-28-1216.webp" width="1600" height="538" alt="very low passing rate" caption="the very low passing rate" />
 
 Can this organization say that out of 100% of the features that are being tested here, that 85% of those features contain bugs?
 
-In that case, this would mean that approximately **~104,000 bugs were logged in the 7 days.** That seems, highly unlikely, if not impossible…
+In that case, this would mean that approximately **~104,000 bugs were logged in the 7 days.** That seems, highly unlikely, if not impossible…
 
 So then, what are all of these failures and errors?
 
-They’re called **false positives**. Failing tests that are not a result of actual faults in the software being tested.
-
-<a id="who-is-sorting-through-all-of-these-failures" />
+They’re called **false positives**. Failing tests that are not a result of actual faults in the software being tested.
 
 #### Who is sorting through all of these failures?
 
 Is there someone on the team that is sitting and sorting through all of these failures?
 
-**~104,000 non-passing tests…** 
+**~104,000 non-passing tests…**
 
-**So what is the reason that these tests failed?** 
+**So what is the reason that these tests failed?**
 
 A. Because there is one bug in the application that caused all of these failures?
 
 B. Because two or more bugs are causing all of these problems?
 
-C. Because there are **~zero bugs** found and the majority of the failures are a result of worthless automation efforts?
+C. Because there are **~zero bugs** found and the majority of the failures are a result of worthless automation efforts?
 
-I’d bet $104,000 that it’s **option C** 😂
+I’d bet $104,000 that it’s **option C** 😂
 
 **It gets worse:**
 
@@ -921,7 +873,7 @@ It’s because this automation is just noise now… The noise that nobody listen
 
 Some organizations do automation correctly as well. Here’s an example of one…
 
-<Figure src="/blog/automation-patterns-antipatterns/24-passing-tests.png" width="2242" height="586" alt="passing tests" caption="automated tests executed over a year" />
+<Figure src="/blog/automation-patterns-antipatterns/12-passing-tests.webp" width="1600" height="418" alt="passing tests" caption="automated tests executed over a year" />
 
 **Why is this automation suite more successful?**
 
@@ -963,13 +915,13 @@ Is that impossible?
 
 Not at all. I ran the team that had these execution results below…
 
-<Figure src="/blog/automation-patterns-antipatterns/26-passing-tests-1080x282.png" width="1080" height="282" alt="passing tests" caption="automated tests executed over a year" />
+<Figure src="/blog/automation-patterns-antipatterns/13-passing-tests-1080x282.webp" width="1600" height="418" alt="passing tests" caption="automated tests executed over a year" />
 
-Sadly, I no longer have the exact passing percentage of these metrics. But if you do a little estimation, you’ll be able to see that the pass rate of this graph is extremely high. 
+Sadly, I no longer have the exact passing percentage of these metrics. But if you do a little estimation, you’ll be able to see that the pass rate of this graph is extremely high.
 
 You can see the red dots on the graph, which signify a failure. Note one of the long non-failure gaps between build ~1450 and ~1600. That’s ~150 builds of zero failures.
 
-Furthermore, I can say that **every failure on this graph was a bug that was introduced into the system**. Not a false positive which is so common in UI automation.
+Furthermore, I can say that **every failure on this graph was a bug that was introduced into the system**. Not a false positive which is so common in UI automation.
 
 By the way, I’m not saying this to impress you…
 
@@ -977,16 +929,16 @@ Rather, to impress upon you the idea that 99.5% reliability from UI automation i
 
 **It gets better:**
 
-I recently came across [an excellent post by a Microsoft Engineer](https://blogs.msdn.microsoft.com/bharry/2017/06/28/testing-in-a-cloud-delivery-cadence/) talking about how they spent two years moving tests from UI automation to the right level of automation and the drastic improvement in automation stability. Here’s the chart:
+I recently came across [an excellent post by a Microsoft Engineer](https://blogs.msdn.microsoft.com/bharry/2017/06/28/testing-in-a-cloud-delivery-cadence/) talking about how they spent two years moving tests from UI automation to the right level of automation and the drastic improvement in automation stability. Here’s the chart:
 
--   &lt;Figure src="/blog/automation-patterns-antipatterns/27-Test-Reliability-1024x404.png" width="1024" height="404" alt="" />
+-   <Figure src="/blog/automation-patterns-antipatterns/14-Test-Reliability-1024x404.webp" width="1024" height="404" alt="" />
     
 
 Check out after Sprint 116 when they introduced their new system!
 
 Just another success story of a company that does automation at the right system level.
 
-**Want an in depth explanation with real code?** Check out this video
+**Want an in depth explanation with real code?** Check out this video
 
 <YouTube id="90Afyo0bI7M" />
 
@@ -996,13 +948,11 @@ Just another success story of a company that does automation at the right system
 
 ### Anti-Pattern: Using complicated data store such as Excel
 
-<Figure src="/blog/automation-patterns-antipatterns/29-post-images-6.jpg" width="1920" height="1080" alt="how to use microsoft excel for test data management in automation testing" />
+<Figure src="/blog/automation-patterns-antipatterns/15-post-images-6.webp" width="1600" height="900" alt="how to use microsoft excel for test data management in automation testing" />
 
-One of the **most common** questions from my students and clients is how to use Excel for test data management in test automation.
+One of the **most common** questions from my students and clients is how to use Excel for test data management in test automation.
 
 > Don’t use Excel to manage your automation test data
-
-{/* missing image: https://ultimateqa.com/wp-content/uploads/2021/02/1-1024x449.png */}
 
 I understand the rationale behind using Excel for your test data. I’ve been doing test automation for a long time and I know about Keyword Driven Frameworks and trying to let manual testers create automated tests in Excel. My friends…
 
@@ -1013,20 +963,20 @@ It just doesn’t work…
 1.  The logic to read and manage Excel adds extra overhead to your test automation that isn’t necessary. You will need to write 100s of lines of code just to manage an Excel object and read data based on column headers and row locations. It’s not easy and is prone to error. I’ve done it many years ago. All of this will eat into your automation time and provide no value to the business that employs you.
 2.  You will be required to manage an external solution component for your test automation. This means that you can never simply pull the code and have everything work. You will need to have a license for Excel. You will need to download and install it. And you will need to do this for all of your automation environments. Usually local, Dev, Test, and Prod. This means that you need to manage this Excel instance in all of these environments. This is simply another waste of your time and effort.
 
-[Here’s a great example](https://www.linkedin.com/posts/andrejs-doronins-195125149_testautomation-testing-testdatamanagement-activity-6884838629001236480-Kv4R) from Andrejs Doronis comparing the complexity of Excel vs a JSON object
+[Here’s a great example](https://www.linkedin.com/posts/andrejs-doronins-195125149_testautomation-testing-testdatamanagement-activity-6884838629001236480-Kv4R) from Andrejs Doronis comparing the complexity of Excel vs a JSON object
 
-<Figure src="/blog/automation-patterns-antipatterns/33-excel-vs-json.jpg" width="1372" height="655" alt="" caption="Reading data from Excel vs reading data from an object by Andrejs Doronins" />
+<Figure src="/blog/automation-patterns-antipatterns/17-excel-vs-json.webp" width="1372" height="655" alt="" caption="Reading data from Excel vs reading data from an object by Andrejs Doronins" />
 
 **What are your solutions?**
 
 1.  The best solution is if you have an API that you can use to read test data. This is a robust and lightweight solution
 2.  If you don’t have an API, you can talk directly to the Database. This takes much less code and it’s much easier to manage than working with and external Excel object.
-3.  If you must use some data source, use a .CSV, .JSON, or .YML. CSV and JSON files are extremely lightweight, easy to read, and can be directly inserted into your automation code. This means that you will be able to simply download the code and have everything work without needing to perform other installations (examples of how to do this can be found in the [Complete Selenium w/ Java Bootcamp](/selenium-java)).
+3.  If you must use some data source, use a .CSV, .JSON, or .YML. CSV and JSON files are extremely lightweight, easy to read, and can be directly inserted into your automation code. This means that you will be able to simply download the code and have everything work without needing to perform other installations (examples of how to do this can be found in the [Complete Selenium w/ Java Bootcamp](/selenium-java)).
 4.  You can even use data classes that make code extremely readable and easy to maintain. See examples below.
 
 #### Data-Driven Test Using a Data Object in C#
 
-Take a look at how the `[TestFixtureSource(typeof(TestConfigData), nameof(TestConfigData.PopularDesktopCombinations))]` is used to read data from `TestConfigData.PopularDesktopCombinations`. You can see the code below.
+Take a look at how the `[TestFixtureSource(typeof(TestConfigData), nameof(TestConfigData.PopularDesktopCombinations))]` is used to read data from `TestConfigData.PopularDesktopCombinations`. You can see the code below.
 
 ```csharp
 namespace Core.BestPractices.Web.Tests.Desktop
@@ -1110,7 +1060,7 @@ public class TestConfigData
 
 ## Data-Driven Test Using a Class in Java
 
-Check out how the tests here are data driven using Junit and Java. 
+Check out how the tests here are data driven using Junit and Java.
 
 ```csharp
 @RunWith(Parameterized.class)
@@ -1146,7 +1096,7 @@ public class DesktopTests extends SauceBaseTest {
     }
 ```
 
-You can learn how to do this and much more data-driven testing in the [Complete Selenium w/ Java Bootcamp](/selenium-java).
+You can learn how to do this and much more data-driven testing in the [Complete Selenium w/ Java Bootcamp](/selenium-java).
 
 * * *
 
@@ -1154,7 +1104,7 @@ You can learn how to do this and much more data-driven testing in the [Complete
 
 ### Anti-Pattern: Trying to use UI automation to replace manual testing
 
-<Figure src="/blog/automation-patterns-antipatterns/35-post-images-7.jpg" width="1920" height="1080" alt="automated testing best practices pyramid" />
+<Figure src="/blog/automation-patterns-antipatterns/18-post-images-7.webp" width="1600" height="900" alt="automated testing best practices pyramid" />
 
 > Automated testing CANNOT replace manual testing
 
@@ -1170,7 +1120,7 @@ The use of automation can drastically enhance the testing process. If used corre
 
 <a id="why-can-t-automation-replace-manual-testing" />
 
-#### **Why can’t automation replace manual testing?**
+#### Why can’t automation replace manual testing?
 
 **First**, it’s impossible to get 100% automated code coverage. It’s impossible to get 100% code coverage in general…
 
@@ -1196,23 +1146,19 @@ But that’s hard. And this is just a side note.
 
 That’s for now and for at least a few years in my opinion.
 
-Some examples include [UX Testing and Exploratory Testing](https://learn.techbeacon.com/units/how-does-manual-testing-fit-continuous-testing-cycle).
+Some examples include [UX Testing and Exploratory Testing](https://learn.techbeacon.com/units/how-does-manual-testing-fit-continuous-testing-cycle).
 
 So again, if you are trying to use automation to replace manual testing, it will be a futile effort.
-
-<a id="what-is-the-solution" />
 
 #### What is the solution?
 
 Use the automation testing pyramid and don’t try to replace manual testing with UI automation.
 
-Use UI automation and any automation to **enhance** the testing process.
+Use UI automation and any automation to **enhance** the testing process.
 
 -   A combination of manual testing and automated testing will create the best end-user experience.
 
 * * *
-
-<a id="anti-pattern-mixing-functional-automation-with-performance-testing" />
 
 ### Anti-Pattern: Mixing functional automation with performance testing
 
@@ -1234,11 +1180,9 @@ We used Excel sheets to design test cases by stringing together a bunch of funct
 
 Here’s an example:
 
-<a id="what-are-the-problems-with-kdt" />
-
 #### What are the problems with KDT?
 
-**1. [KDT is losing popularit](https://trends.google.com/trends/explore/TIMESERIES/1634134200?hl=en-US&tz=240&date=today+5-y&q=keyword+driven+testing&sni=3)y**
+**1\. [KDT is losing popularit](https://trends.google.com/trends/explore/TIMESERIES/1634134200?hl=en-US&tz=240&date=today+5-y&q=keyword+driven+testing&sni=3)y**
 
 First, let’s define MY success criteria:
 
@@ -1432,6 +1376,7 @@ namespace AutomatedTesting.DriverScript
                             allTestData.External.NameSpace = ExcelManager.GetCellValue(testCasesSheet, testCasesHeadersDictionary, j,
                                 "namespace");
 
+
                             //All of the optional parameters that don't necessarily need values
                             var testLevelType = ExcelManager.GetCellValue(testCasesSheet, testCasesHeadersDictionary, j,
                                 "testlevel");
@@ -1575,6 +1520,7 @@ namespace AutomatedTesting.DriverScript
 
         }
 
+
         /// <summary>
         /// Will kill the process that is specified
         /// </summary>
@@ -1705,9 +1651,9 @@ namespace Web.Tests.BestPractices
 }
 ```
 
-This even shows how the test case looks. But really, all of the logic for how to read test data for all of my tests is in this **single line of code**:
+This even shows how the test case looks. But really, all of the logic for how to read test data for all of my tests is in this **single line of code**:
 
-<Figure src="/blog/automation-patterns-antipatterns/37-Screenshot-at-Apr-17-07-39-00.png" width="830" height="108" alt="nunit test data" caption="One line of code to read test data" />
+<Figure src="/blog/automation-patterns-antipatterns/19-Screenshot-at-Apr-17-07-39-00.webp" width="830" height="108" alt="nunit test data" caption="One line of code to read test data" />
 
 Concise, isn’t it? From 100s of lines of code to one (honestly, it’s not a 100% apples to apple comparison, but it’s close enough).
 
@@ -1735,21 +1681,19 @@ Codeless test automation tools have been failing for decades, why are we trying 
 
 **4\. KDT forces you to create your test runners**
 
-Because we want to read a spreadsheet and turn those keywords into functions using reflection, we can’t use the beautiful testing frameworks that have been developed for us by really smart people from [JUnit (Java)](https://junit.org/junit5/), [NUnit (C#)](https://nunit.org/), [Mocha (JS)](https://mochajs.org/) and so on…
+Because we want to read a spreadsheet and turn those keywords into functions using reflection, we can’t use the beautiful testing frameworks that have been developed for us by really smart people from [JUnit (Java)](https://junit.org/junit5/), [NUnit (C#)](https://nunit.org/), [Mocha (JS)](https://mochajs.org/) and so on…
 
 It seems like a waste of time to me, how about you?
 
 **5\. KDT forces your tests to be written with interaction commands in mind**
 
-The problem here is that Keyword Driven Testing encourages your tests into an improper mindset of `ClickButton()`, `SendKeys()`, `ClickElement()`…
+The problem here is that Keyword Driven Testing encourages your tests into an improper mindset of `ClickButton()`, `SendKeys()`, `ClickElement()`…
 
 Your automated tests should be written through user actions versus element interactions:
 
-`Login()` versus `SendKeys(), SendKeys, ClickButton()`
+`Login()` versus `SendKeys(), SendKeys, ClickButton()`
 
-> Keyword Driven Frameworks encourage imperative tests not declarativeTitus Fortner, Selenium Ruby Bindings maintainer, Watir automation framework maintainer. Check out this talk at ~9:00 [https://www.youtube.com/watch?v=vg8um4bYQXI](https://www.youtube.com/watch?v=vg8um4bYQXI)
-
-<a id="here-are-some-of-my-videos-showing-these-problems" />
+> Keyword Driven Frameworks encourage imperative tests not declarativeTitus Fortner, Selenium Ruby Bindings maintainer, Watir automation framework maintainer. Check out this talk at ~9:00 [https://www.youtube.com/watch?v=vg8um4bYQXI](https://www.youtube.com/watch?v=vg8um4bYQXI)
 
 #### Here are some of my videos showing these problems:
 
@@ -1759,19 +1703,15 @@ Your automated tests should be written through user actions versus element inter
 
 * * *
 
-<a id="trying-to-automate-captcha" />
-
 ### Trying to automate CAPTCHA
 
-> CAPTCHA, short for *Completely Automated Public Turing test to tell Computers and Humans Apart*, is explicitly designed to prevent automation, so do not try! There are two primary strategies to get around CAPTCHA checks:
+> CAPTCHA, short for *Completely Automated Public Turing test to tell Computers and Humans Apart*, is explicitly designed to prevent automation, so do not try! There are two primary strategies to get around CAPTCHA checks:
 > 
 > Disable CAPTCHAs in your test environment
 > 
 > Add a hook to allow tests to bypass the CAPTCHA[https://www.selenium.dev/documentation/en/worst\_practices/captchas/](https://www.selenium.dev/documentation/en/worst_practices/captchas/)
 
 * * *
-
-<a id="gmail-email-and-facebook-logins" />
 
 ### Gmail, email, and Facebook logins
 
@@ -1781,27 +1721,21 @@ Your automated tests should be written through user actions versus element inter
 
 * * *
 
-<a id="anti-pattern-giant-bdd-tests" />
-
 ### Anti-Pattern: Giant BDD Tests
 
 The description is coming soon…
 
-However, you do not want to have large BDD tests with many “When” and “Then” because it means that you are testing too much. It means that your tests will not be atomic. See **Atomic Tests Pattern** at the top.
+However, you do not want to have large BDD tests with many “When” and “Then” because it means that you are testing too much. It means that your tests will not be atomic. See **Atomic Tests Pattern** at the top.
 
 * * *
-
-<a id="anti-pattern-imperative-bdd-tests" />
 
 ### Anti-Pattern: Imperative BDD Tests
 
-> The biggest mistake BDD beginners make is writing Gherkin without a behavior-driven mindset. They often write feature files as if they are writing “traditional” *procedure-driven* functional tests: step-by-step instructions with actions and expected results. These procedure-driven tests are often *imperative* and trace a path through the system that covers multiple behaviors. As a result, they may be unnecessarily long, which can delay failure investigation, increase maintenance costs, and create confusion.
+> The biggest mistake BDD beginners make is writing Gherkin without a behavior-driven mindset. They often write feature files as if they are writing “traditional” *procedure-driven* functional tests: step-by-step instructions with actions and expected results. These procedure-driven tests are often *imperative* and trace a path through the system that covers multiple behaviors. As a result, they may be unnecessarily long, which can delay failure investigation, increase maintenance costs, and create confusion.
 > 
-> Automation Panda, [https://automationpanda.com/2017/01/30/bdd-101-writing-good-gherkin/](https://automationpanda.com/2017/01/30/bdd-101-writing-good-gherkin/)
+> Automation Panda, [https://automationpanda.com/2017/01/30/bdd-101-writing-good-gherkin/](https://automationpanda.com/2017/01/30/bdd-101-writing-good-gherkin/)
 
 * * *
-
-<a id="anti-pattern-large-classes" />
 
 ### Anti-Pattern: Large Classes
 
@@ -1814,7 +1748,7 @@ Ultimately, this is a software programming problem. But developing test automati
 Having small classes (less than 200 lines long) provides the following benefits:
 
 1.  Classes are more likely to follow the Single Responsibility Principle
-2.  It’s easier to understand what a class is doing. Think `GoogleHomePage` class versus `WebApplicationManager` class
+2.  It’s easier to understand what a class is doing. Think `GoogleHomePage` class versus `WebApplicationManager` class
 3.  As a result of the first two points, small classes are easier to maintain
 
 **What if I don’t want to have too many classes?**
@@ -1823,38 +1757,30 @@ I believe this is a fallacy. I have never encountered anyone who complained of h
 
 * * *
 
-<a id="do-not-use-soft-assertions" />
-
 ### Do not use soft assertions
 
 What is the point of an assertion that will not fail your test? If you don’t care about the outcome of that assertion, then why are you making it? And if one of your soft assertions fails, does that mean your test will fail as well?
 
-Hypothetically, there is a test that’s validating the checkout process. This test fails because it failed to locate a Contact Us link as it was stepping through the pages. This Contact Us link check was an assertion. So, is the checkout process broken or is there simply a missing link? Do we fail our UserCanCheckoutTest ? If we do, then the test is lying because the user can check out. 
+Hypothetically, there is a test that’s validating the checkout process. This test fails because it failed to locate a Contact Us link as it was stepping through the pages. This Contact Us link check was an assertion. So, is the checkout process broken or is there simply a missing link? Do we fail our UserCanCheckoutTest ? If we do, then the test is lying because the user can check out.
 
-If you follow [atomic testing pattern](/automation-patterns-antipatterns/#atomic) for test automation, you cannot have soft assertions.
+If you follow [atomic testing pattern](/automation-patterns-antipatterns/#atomic) for test automation, you cannot have soft assertions.
 
 * * *
-
-<a id="red-flags-avoid-these-automated-testing-practices" />
 
 ## Red Flags (Avoid These Automated Testing Practices)
 
 This section is a collection of automation techniques that I have seen with my clients that cause them a lot of problems. I can’t quite classify them as “anti-patterns” because they are not widely accepted as such in the automation community, by the automation experts. However, I do believe that they are on the brink of being bad practices that you should strongly reconsider.
 
-<a id="using-pagefactory-from-selenium" />
-
 ### Using PageFactory from Selenium
 
-Inspired by a [post](https://titusfortner.com/2021/02/03/page-factory-optimization.html) from Titus Fortner (maintainer of Selenium Ruby), the use of PageFactory in Selenium automation is a perverse problem that’s causing plenty of issues for engineers all over the world.
+Inspired by a [post](https://titusfortner.com/2021/02/03/page-factory-optimization.html) from Titus Fortner (maintainer of Selenium Ruby), the use of PageFactory in Selenium automation is a perverse problem that’s causing plenty of issues for engineers all over the world.
 
 > Don’t use PageFactory… It was a terrible mistake putting it \[in Selenium\], right? Because now I can’t take it out of the project.[Simon Stewart, creator of WebDriver](https://titusfortner.com/2021/02/03/page-factory-optimization.html)
 
 Page Factory suffers from at least two major concerns:
 
 -   Increasing the amount of Selenium commands. As a result, making tests slower and more brittle
--   Leading to StaleElementException
-
-<a id="increasing-the-amount-of-selenium-commands" />
+-   Leading to StaleElementException
 
 #### Increasing the amount of Selenium commands
 
@@ -1867,13 +1793,11 @@ Use of PageFactory with a ExpectedConditions.elementToBeClickable(), followed by
 5.  Locate Element
 6.  Click Element
 
-Typically, this can actually be done with two commands. Hence, to speed up and stabilize the tests, we can use @CacheLookup.
-
-<a id="staleelementexception" />
+Typically, this can actually be done with two commands. Hence, to speed up and stabilize the tests, we can use @CacheLookup.
 
 #### StaleElementException
 
-> This may seem like a great idea, but before you go and add it to each of your element definitions, beware of its primary drawback, the dreaded `StaleElementException`. Chromedriver references an element by its location in the Document Object Model (DOM). If the DOM is reloaded by refreshing the page, or it changes in such a way that the element moves positions within the DOM, Selenium will consider that element stale.Titus Fortner, [Page Factory Optimization](https://titusfortner.com/2021/02/03/page-factory-optimization.html)
+> This may seem like a great idea, but before you go and add it to each of your element definitions, beware of its primary drawback, the dreaded `StaleElementException`. Chromedriver references an element by its location in the Document Object Model (DOM). If the DOM is reloaded by refreshing the page, or it changes in such a way that the element moves positions within the DOM, Selenium will consider that element stale.Titus Fortner, [Page Factory Optimization](https://titusfortner.com/2021/02/03/page-factory-optimization.html)
 
 <a id="bdd" />
 
@@ -1893,23 +1817,23 @@ It all starts with a simple question…
 > 
 > – Slow feedback cycles caused by silos and hand-overs
 > 
-> BDD aims to narrow the communication gaps between team members, foster better understanding of the customer and promote continuous communication with real world *examples*.
+> BDD aims to narrow the communication gaps between team members, foster better understanding of the customer and promote continuous communication with real world *examples*.
 > 
 > [https://docs.cucumber.io/bdd/overview/](https://docs.cucumber.io/bdd/overview/)
 
 Now that we understand that, let me ask…
 
-Did you see the word **tool** or **tools** used a single time?
+Did you see the word **tool** or **tools** used a single time?
 
 No, we didn’t.
 
-This implies that BDD is NOT a tool, it is a **set of practices**.
+This implies that BDD is NOT a tool, it is a **set of practices**.
 
 Aslak Hellesoy, the creator of Cucumber says,
 
 > If you think Cucumber is a testing tool, please read on, because you are wrong.
 > 
-> There is a **process** to follow that involves many roles on the software team.  
+> There is a **process** to follow that involves many roles on the software team.  
 > This process is called BDD. It’s what came out of that clique I mentioned. BDD is not a tool you can download
 > 
 > [The World’s most misunderstood collaboration tool, Cucumber.io](https://cucumber.io/blog/the-worlds-most-misunderstood-collaboration-tool/)
@@ -1920,7 +1844,7 @@ I’m fortunate in that I’m a Solutions Architect (SA) and I get to talk to do
 
 The common problem that I encounter and my fellow SAs…
 
-is that **almost** nobody uses BDD as **a set of practices.**
+is that **almost** nobody uses BDD as **a set of practices.**
 
 No practices are implemented to remove all the waste and technical debt.
 
@@ -1934,13 +1858,11 @@ If we aren’t using the BDD process for the actual advantages then all we are d
 
 These are the problems that I see when a BDD tool is used for automation without actually following the BDD practices:
 
-<a id="problem-1-bdd-tools-create-more-dependencies" />
-
 #### Problem 1: BDD tools create more dependencies
 
 Let’s take a look at a diagram that shows all the dependencies that are added when using a BDD automation framework (I didn’t include all the other dependencies such as test runners and so on as they’re not related to BDD).
 
-<Figure src="/blog/automation-patterns-antipatterns/39-bdd.png" width="1914" height="250" alt="bdd" caption="bdd" />
+<Figure src="/blog/automation-patterns-antipatterns/20-bdd.webp" width="1600" height="209" alt="bdd" caption="bdd" />
 
 When you add a BDD tool to your automation suite, you have the BDD framework such as Cucumber used by Feature Files. Feature Files use Step Definitions and Step Definitions use Page Objects.
 
@@ -1948,7 +1870,7 @@ Hold on to that thought for a second…
 
 What if you don’t use a BDD automation tool?
 
-<Figure src="/blog/automation-patterns-antipatterns/41-no-bdd.png" width="1228" height="418" alt="" caption="Without a BDD tool" />
+<Figure src="/blog/automation-patterns-antipatterns/21-no-bdd.webp" width="1228" height="418" alt="" caption="Without a BDD tool" />
 
 By not using a BDD tool, we can remove two extra dependencies.
 
@@ -1989,11 +1911,9 @@ Is it worth it to take the risk of extra dependency management for slightly more
 
 The other problem that seems to happen with the majority of the BDD tests is that they don’t follow actual BDD best practices.
 
-<a id="problem-2-bdd-is-being-done-by-the-wrong-team" />
-
 #### Problem 2: BDD is being done by the wrong team!
 
-I recently read an [interesting article](https://theitriskmanager.com/2019/04/06/the-tragedy-of-given-when-then/) that pointed out another problem of using BDD Tools for automation. As most organizations currently do BDD, it’s the automation engineers that are simply converting manual tests to BDD tests, right?
+I recently read an [interesting article](https://theitriskmanager.com/2019/04/06/the-tragedy-of-given-when-then/) that pointed out another problem of using BDD Tools for automation. As most organizations currently do BDD, it’s the automation engineers that are simply converting manual tests to BDD tests, right?
 
 What that ultimately means is that the completely wrong team is writing BDD.
 
@@ -2007,8 +1927,6 @@ The BDD specs are being written by the isolated team that rarely communicates wi
 
 **How does that make any sense?**
 
-<a id="problem-3-bdd-tools-struggle-with-parallelization" />
-
 #### Problem 3: BDD tools struggle with parallelization
 
 As far as I’ve seen with BDD automation frameworks such as Cucumber or SpecFlow, parallelization with them is a problem.
@@ -2017,9 +1935,7 @@ You can only parallelize at the Feature File level. This means that you can only
 
 **Here’s the secret:**
 
-If you can’t run in parallel, you can’t scale. Hence, you can’t get fast enough feedback. As a result, your automation program will **fail**, I can guarantee that.
-
-<a id="problem-4-poor-gherkin-is-coded" />
+If you can’t run in parallel, you can’t scale. Hence, you can’t get fast enough feedback. As a result, your automation program will **fail**, I can guarantee that.
 
 #### Problem 4: Poor Gherkin is coded
 
@@ -2129,13 +2045,11 @@ Scenario Outline: Registration - Successful - eshop products
       | ukurl | eustate | eubillingaddresspostcode | skip    | 10     | biscuit       | irbillingaddresscontactnumber  | Europe         | cityborn         | irstate      |
 ```
 
-The purpose of **Behavior** Driven Development scenarios is to document end-user behavior. User’s don’t come to our page to send keys, click buttons and synchronize on elements. Users come to our pages to login or book a hotel or check a reservation.
+The purpose of **Behavior** Driven Development scenarios is to document end-user behavior. User’s don’t come to our page to send keys, click buttons and synchronize on elements. Users come to our pages to login or book a hotel or check a reservation.
 
 The danger in exposing UI interactions in the BDD tests is that any time any UI flow changes, you must update all tests to reflect that change. For example, if today your login doesn’t have a captcha, but tomorrow it does.
 
 Even more dangerous are the exposed sleeps. Locally, 10 sec may be enough. In a cloud grid, it will not. Now every test that uses that functionality needs to be updated to wait longer. If this was in a single step of a page object, we would just need to update a single place.
-
-<a id="problem-5-unnecessary-overhead" />
 
 #### Problem 5: Unnecessary Overhead
 
@@ -2156,6 +2070,8 @@ Here’s a real example of some of the rules that you will need to learn if you 
 > Given-When-Then steps must appear in order and cannot repeat
 > 
 > …
+> 
+> [BDD 101: Writing Good Gherkin](https://automationpanda.com/2017/01/30/bdd-101-writing-good-gherkin/)
 
 The most important question that we need to ask ourselves is
 
@@ -2205,11 +2121,11 @@ When in fact, it’s not.
 
 Hence, this is why we don’t want to have retry logic in our test framework design.
 
-**However, if the root cause of the failure is 100% clear, and it’s out of our control, retry logic may be an acceptable solution.** 
+**However, if the root cause of the failure is 100% clear, and it’s out of our control, retry logic may be an acceptable solution.**
 
 Here’s an example:
 
-<Figure src="/blog/automation-patterns-antipatterns/43-Screen-Shot-2021-06-11-at-3-02-48-PM.png" width="734" height="869" alt="" caption="iPhone 12.1 doesn’t connect to the internet" />
+<Figure src="/blog/automation-patterns-antipatterns/22-Screen-Shot-2021-06-11-at-3-02-48-PM.webp" width="734" height="869" alt="" caption="iPhone 12.1 doesn’t connect to the internet" />
 
 This test failed because, ” An element could not be located on the page using the given search parameters.”. After root cause analysis, it’s clear that the reason for the failure was because of the iPhone failure. For whatever reason it wasn’t able to connect to the internet. This test is using a 3rd party service provider for it’s device farm.
 
@@ -2217,13 +2133,13 @@ We can add retry logic to this test and have it rerun on a failure. I find this 
 
 Also, we can try to find a cloud provider that isn’t as flaky in its infrastructure. This option is drastically more difficult and unreasonable in this situation.
 
-# What do you think?
+## What do you think?
 
 What do you think about these automated testing best practices? Have you encountered any of these problems?
 
 * * *
 
-## Find out how our clients are running automation 66% faster!   Get your Free framework assessment.
+## Find out how our clients are running automation 66% faster! Get your Free framework assessment.
 
 [**See if you qualify**](https://forms.clickup.com/2314027/f/26ktb-6387/56LKNUZ9BDYXSC73SY)
 

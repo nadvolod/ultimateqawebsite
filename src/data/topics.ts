@@ -67,3 +67,8 @@ export function getTopic(slug: string): Topic {
 export function topicForCategories(categories: string[]): string {
   return TOPICS.find((t) => t.legacyCategories.some((c) => categories.includes(c)))?.slug ?? DEFAULT_TOPIC
 }
+
+/** The Topic a Legacy category was deliberately mapped to, or undefined. Use this for redirects and links: it never guesses. */
+export function explicitTopicForCategory(category: string): string | undefined {
+  return TOPICS.find((t) => t.legacyCategories.includes(category))?.slug
+}

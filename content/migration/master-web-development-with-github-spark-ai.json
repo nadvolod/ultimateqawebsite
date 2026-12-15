@@ -1,0 +1,46 @@
+{
+ "slug": "master-web-development-with-github-spark-ai",
+ "legacyId": 218843,
+ "sourceHash": "279951212b690a01ef4ab424e83050e82c80da71ce201e19abd3fc5bccc15056",
+ "source": {
+  "youtube": [
+   "tEa8oNiygMg"
+  ],
+  "giphy": [],
+  "gists": {},
+  "images": 10,
+  "code": 0
+ },
+ "published": {
+  "youtube": [
+   "tEa8oNiygMg"
+  ],
+  "giphy": [],
+  "images": {
+   "/blog/master-web-development-with-github-spark-ai/01-b3c18c1d-ce27-47b1-8e3a-d58ced96b546.webp": "cb6de1114d8b5010",
+   "/blog/master-web-development-with-github-spark-ai/02-bf7caa98-d2fb-4234-8ec5-376f952765dd.webp": "c62f9a8ad30befaf",
+   "/blog/master-web-development-with-github-spark-ai/03-fd7b2f11-8a85-41f9-8d5b-3cebe00e2da0.webp": "d21a739afc28024f",
+   "/blog/master-web-development-with-github-spark-ai/04-86470daf-a423-4a7b-ad71-237c3fd76578.webp": "06ec4a6a70e97c9c",
+   "/blog/master-web-development-with-github-spark-ai/05-af1bce63-d282-4f5f-b741-43a9daa3a2b7.webp": "a416d7cb9b8c7b8e",
+   "/blog/master-web-development-with-github-spark-ai/06-3a870430-b4ee-488c-94a1-c4ae813bcff8.webp": "fe48735227385667",
+   "/blog/master-web-development-with-github-spark-ai/07-76739dbb-c3c1-4f40-86b7-e35904633252.webp": "ca689a3470581e17",
+   "/blog/master-web-development-with-github-spark-ai/08-e198fd0a-5680-4abb-90e3-3a1b73d5cf27.webp": "7ff3800c913299f8",
+   "/blog/master-web-development-with-github-spark-ai/09-1f26e50f-68af-414f-970d-3eb9b89bc4f8.webp": "e75dd7d3385d8452",
+   "/blog/master-web-development-with-github-spark-ai/10-1febb759-6f0b-4140-92a1-6946815621f4.webp": "94511fb996088d42",
+   "/blog/master-web-development-with-github-spark-ai/00-GitHub-Spark-In-Minutes-f02fb59f-2354-40da-9253-23cdecdefc28.webp": "af2a6ac9bfb98398"
+  },
+  "code": [],
+  "links": [
+   "/",
+   "/library/topic/ai-testing/",
+   "https://ultimateqa.kit.com/js-testing-tips",
+   "https://code.visualstudio.com/",
+   "https://www.linkedin.com/in/nikolayadvolodkin",
+   "https://www.linkedin.com/company/ultimate-qa",
+   "https://www.youtube.com/@UltimateQA/videos",
+   "https://www.instagram.com/nikolay.advolodkin?igsh=a2h5OXJ0Mzd2M2x2",
+   "https://ultimateqa.kit.com/js-testing-tips"
+  ]
+ },
+ "exceptions": []
+}

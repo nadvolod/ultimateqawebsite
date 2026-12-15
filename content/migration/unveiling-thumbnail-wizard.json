@@ -1,0 +1,33 @@
+{
+ "slug": "unveiling-thumbnail-wizard",
+ "legacyId": 218316,
+ "sourceHash": "56db3b14e476f6a0734892375211203eb788f09d8e6da0caf1e0c75c85038f96",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 3,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/unveiling-thumbnail-wizard/01-Captura-de-Tela-2024-05-15-as-11-26-57.webp": "6e644b6876e6df23",
+   "/blog/unveiling-thumbnail-wizard/02-DALL-E-2024-05-15-22-36-02-A-photorealistic-depiction-of-an.webp": "ca8dfe3b011d5c49",
+   "/blog/unveiling-thumbnail-wizard/03-DALL-E-2024-05-15-11-43-15-A-wizard-themed-workstation-featu.webp": "aa27f79006992523",
+   "/blog/unveiling-thumbnail-wizard/00-Blog-Posts-29.webp": "67a16dbe84d1c5ac"
+  },
+  "code": [],
+  "links": [
+   "https://chat.openai.com/g/g-HqSbynBiR-thumbnail-wizard",
+   "https://chat.openai.com/g/g-HqSbynBiR-thumbnail-wizard",
+   "https://chat.openai.com/g/g-HqSbynBiR-thumbnail-wizard",
+   "https://chat.openai.com/g/g-HqSbynBiR-thumbnail-wizard",
+   "https://chat.openai.com/g/g-HqSbynBiR-thumbnail-wizard",
+   "https://chat.openai.com/g/g-HqSbynBiR-thumbnail-wizard",
+   "https://chat.openai.com/g/g-HqSbynBiR-thumbnail-wizard"
+  ]
+ },
+ "exceptions": []
+}

@@ -1,0 +1,99 @@
+{
+ "slug": "interacting-with-web-elements",
+ "legacyId": 216625,
+ "sourceHash": "bd122070119bc1257ef82b44028fda4f79d0a34303b38ae7ed394b7f1b85798c",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {
+   "79e08def5e111ad7a718d9b39402840a": [
+    "bc1b421e799791c4"
+   ],
+   "83d4bb2c09a1edbce78aee1f8814e4ec": [
+    "a6aae42042573cc1"
+   ],
+   "ac6d4dd97252ae0ea33f567d8c5ac0b5": [
+    "a77e51bcec36b0d3"
+   ],
+   "520e48c23e2abf9ad7c8b21103a97099": [
+    "afd203ebc5a52462"
+   ],
+   "aa048a579321d8e18472d49c708134d5": [
+    "aa7f2ce7cb624afa"
+   ],
+   "7619a5581c6c163f322899bc445a8639": [
+    "502f096a18d37dea"
+   ],
+   "cd47ba19533aa67852ae35da3399653f": [
+    "0f2db2bff7b37ed6"
+   ],
+   "b70ac72255053655c30b565e55944572": [
+    "3170dcde2f7c8eb1"
+   ],
+   "71bfdd00baf734c50350e8c304f45aa9": [
+    "3281f884e5239ada"
+   ],
+   "d93082fddd6b2ea8e2909ddfc862257f": [
+    "40aa186d9277687c"
+   ]
+  },
+  "images": 3,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {},
+  "code": [
+   "279961138f341505",
+   "079aeae765fc5645",
+   "a77e51bcec36b0d3",
+   "afd203ebc5a52462",
+   "aa7f2ce7cb624afa",
+   "502f096a18d37dea",
+   "0f2db2bff7b37ed6",
+   "3170dcde2f7c8eb1",
+   "3281f884e5239ada",
+   "eba79e9c5cebd49a"
+  ],
+  "links": [
+   "/7-extremely-useful-selenium-javascript-commands/",
+   "https://the-internet.herokuapp.com/nested_frames",
+   "https://the-internet.herokuapp.com/javascript_alerts",
+   "/automation-patterns-antipatterns/",
+   "/page-object-pattern-in-test-automation/"
+  ]
+ },
+ "exceptions": [
+  {
+   "kind": "image",
+   "id": "https://lh3.googleusercontent.com/wcrzpNth67HDP28H330eixi4hOeXqSpbpmHYDcXrJzwEUFtndlVV47fAJCKX0QLG9ab_vt2CKxDCPjJLaCET-k3sS5W8IudmC9TmbxH4BIc546WTLWMpHwHux2tzPLbzG9Ay6YPZ",
+   "reason": "unavailable: 404 https://lh3.googleusercontent.com/wcrzpNth67HDP28H330eixi4hOeXqSpbpmHYDcXrJzwEUFtndlVV47fAJCKX0QLG9ab_vt2CKxDCPjJLaCET-k3sS5W8IudmC9TmbxH4BIc546WTLWMpHwHux2tzPLbzG9Ay6YPZ"
+  },
+  {
+   "kind": "image",
+   "id": "https://lh5.googleusercontent.com/r0RXMMDo1dIcXzOB9ffcsMtwBjzY8QveKpZl-xTHJx9aHosIfBrHYcix65_muMnCT0TFAir1xuublF2zBknw2MdA8HBt-0Ef38JJIdwCbjT4Tie6OW7nEPpBz1EneF5fJMGGhZ-U",
+   "reason": "unavailable: 404 https://lh5.googleusercontent.com/r0RXMMDo1dIcXzOB9ffcsMtwBjzY8QveKpZl-xTHJx9aHosIfBrHYcix65_muMnCT0TFAir1xuublF2zBknw2MdA8HBt-0Ef38JJIdwCbjT4Tie6OW7nEPpBz1EneF5fJMGGhZ-U"
+  },
+  {
+   "kind": "image",
+   "id": "https://lh5.googleusercontent.com/6RJO-WdXbwCqFxl8YJ9XDnrRZyhpmB1z-WssNhjjpdToof34Da0LFZ9NELnaJw2QS9n4o0dcduDc65L_3AIghHsy30Q1l1Q-w0NO8QAhXaY3McJIxLLElIi1DN-1szpWv93sHQEk",
+   "reason": "unavailable: 404 https://lh5.googleusercontent.com/6RJO-WdXbwCqFxl8YJ9XDnrRZyhpmB1z-WssNhjjpdToof34Da0LFZ9NELnaJw2QS9n4o0dcduDc65L_3AIghHsy30Q1l1Q-w0NO8QAhXaY3McJIxLLElIi1DN-1szpWv93sHQEk"
+  },
+  {
+   "kind": "gist",
+   "id": "79e08def5e111ad7a718d9b39402840a",
+   "reason": "reviewed edit: curly quotes and variable names corrected so the example compiles"
+  },
+  {
+   "kind": "gist",
+   "id": "83d4bb2c09a1edbce78aee1f8814e4ec",
+   "reason": "reviewed edit: curly quotes and variable names corrected so the example compiles"
+  },
+  {
+   "kind": "gist",
+   "id": "d93082fddd6b2ea8e2909ddfc862257f",
+   "reason": "reviewed edit: curly quotes and variable names corrected so the example compiles"
+  }
+ ]
+}
