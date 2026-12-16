@@ -1,0 +1,37 @@
+{
+ "slug": "visual-studio-error",
+ "legacyId": 8810,
+ "sourceHash": "415b8c272a9dd0b8ebafa7b105ef4359520bd6526ff3ac6d28ad3c318a55a138",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 3,
+  "code": 2
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/visual-studio-error/01-Screen-Shot-2019-01-06-at-1-59-52-PM.webp": "0184943ca352d536",
+   "/blog/visual-studio-error/02-Project-with-an-output-type-of-class-library.webp": "0730e5ac9d112a87",
+   "/blog/visual-studio-error/03-Screenshot-at-Mar-13-06-29-06.webp": "548438407726226f",
+   "/blog/visual-studio-error/00-featured-images-1-1.webp": "3e503edd3ab56bfb"
+  },
+  "code": [
+   "8dd681e0e58e3f71",
+   "d5a231e32cdf4df6"
+  ],
+  "links": [
+   "https://ultimateqa.com/?p=8810",
+   "https://ultimateqa.com/?p=8810",
+   "http://courses.ultimateqa.com/courses/c",
+   "#output-type",
+   "https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio?view=vs-2017",
+   "https://wp.me/p7absY-4E",
+   "https://github.com/pusher-community/pusher-websocket-dotnet/issues/34",
+   "https://github.com/nunit/nunit3-vs-adapter/issues/261"
+  ]
+ },
+ "exceptions": []
+}

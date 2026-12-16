@@ -1,0 +1,36 @@
+{
+ "slug": "api-testing-playwright",
+ "legacyId": 218223,
+ "sourceHash": "8942153e74e13114e71ab1e9943e180fec632dac19a3e1fe5ed194b57d19cc28",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 0,
+  "code": 6
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/api-testing-playwright/00-Blog-Posts-20-2.webp": "211b1137c23d0275"
+  },
+  "code": [
+   "c7402bb94a6f0b00",
+   "6222318309abb90f",
+   "7a45c86c15612aaa",
+   "a7e870b17acbdf0c",
+   "1f13bae400f57634",
+   "141336c62bfb7a54"
+  ],
+  "links": [
+   "https://nodejs.org",
+   "https://www.npmjs.com/package/csv-parse",
+   "/blog",
+   "/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/",
+   "https://nodejs.org/",
+   "https://playwright.dev/"
+  ]
+ },
+ "exceptions": []
+}

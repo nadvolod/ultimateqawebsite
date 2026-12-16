@@ -3,7 +3,8 @@
  *
  *   npx tsx scripts/check-legacy-urls.ts http://localhost:3000            undecided URLs are counted, not failed
  *   npx tsx scripts/check-legacy-urls.ts https://ultimateqa.com --final   cutover gate: undecided URLs fail
- *   VERCEL_AUTOMATION_BYPASS_SECRET=... for a protected preview; --json <file> saves the report
+ *   vercel env run -- npm run check:urls -- <preview URL>                 a protected preview
+ *   --json <file> saves the report
  *
  * Redirects are followed by hand and pinned to the copy under test, so WordPress can never answer for a page
  * this site is missing. Each URL must be a 200 with the right content, one 301/308 to such a page, or an approved 410.
@@ -25,15 +26,22 @@ const OWN_HOSTS = new Set(['ultimateqa.com', 'www.ultimateqa.com', 'home.ultimat
 
 const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/legacy-urls.json'), 'utf8')) as Record<string, string>
 const titles = new Map(
-  fs.readdirSync(path.join(ROOT, 'content/posts')).map((f) => [`/${f.replace(/\.mdx$/, '')}/`, String(matter(fs.readFileSync(path.join(ROOT, 'content/posts', f), 'utf8')).data.title)])
+  ['content/posts', 'content/pages'].flatMap((dir) =>
+    fs.readdirSync(path.join(ROOT, dir)).flatMap((f): [string, string][] => {
+      const { data } = matter(fs.readFileSync(path.join(ROOT, dir, f), 'utf8'))
+      return data.status === 'draft' ? [] : [[`/${f.replace(/\.mdx$/, '')}/`, String(data.title)]]
+    })
+  )
 )
 const APP = /^\/(?:|blog\/(?:note-my-life\/)?|library\/(?:topic\/[\w-]+\/)?|feed\/)$/
 
-const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET
+// Every request goes to `origin` and redirects are not followed, so the token cannot reach another host.
+const token = origin.endsWith('.vercel.app') ? process.env.VERCEL_OIDC_TOKEN : undefined
+const auth: Record<string, string> = token ? { 'x-vercel-trusted-oidc-idp-token': token } : {}
 async function get(pathname: string): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
     try {
-      return await fetch(origin + pathname, { redirect: 'manual', headers: secret ? { 'x-vercel-protection-bypass': secret } : {}, signal: AbortSignal.timeout(20_000) })
+      return await fetch(origin + pathname, { redirect: 'manual', headers: auth, signal: AbortSignal.timeout(20_000) })
     } catch (e) {
       if (attempt === 2) throw e
     }
@@ -119,7 +127,7 @@ async function extras(): Promise<string[]> {
     for (let n = 0; n < forms; n++) {
       const body = new FormData()
       body.set(`et_pb_contactform_submit_${n}`, 'et_contact_proccess')
-      const html = await (await fetch(origin + p, { method: 'POST', body, headers: secret ? { 'x-vercel-protection-bypass': secret } : {} })).text()
+      const html = await (await fetch(origin + p, { method: 'POST', body, headers: auth, redirect: 'manual' })).text()
       const container = html.split(`id="et_pb_contact_form_${n}"`)[1]?.slice(0, 400) ?? ''
       if (!container.includes('Thanks for contacting us')) out.push(`${p} form ${n} did not confirm`)
     }

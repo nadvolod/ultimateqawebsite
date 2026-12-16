@@ -1,0 +1,51 @@
+{
+ "slug": "selenium-3-11-released",
+ "legacyId": 4328,
+ "sourceHash": "42425b32646798d6b09a723796d504fe6de2b9f21123269fe187c3c53bbc9d1d",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {
+   "e7bfdbe1d603831590413805703c6608": [
+    "48cbcb0fddeeb9ad"
+   ],
+   "559dbdafbddad6dbb055787086437ede": [
+    "ad063c4acd526bfe"
+   ]
+  },
+  "images": 0,
+  "code": 2
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/selenium-3-11-released/00-Add-heading.webp": "26738b6dc30729e7"
+  },
+  "code": [
+   "c8e3c63d5d5a76ea",
+   "ad063c4acd526bfe",
+   "852345b4bc3b715f",
+   "48cbcb0fddeeb9ad"
+  ],
+  "links": [
+   "https://www.nuget.org/packages/selenium.support",
+   "https://emojikeyboard.org/copy/White_Down_Pointing_Backhand_Index_Emoji_%F0%9F%91%87?utm_source=extlink",
+   "https://emojikeyboard.org/copy/White_Down_Pointing_Backhand_Index_Emoji_%F0%9F%91%87?utm_source=extlink",
+   "https://github.com/DotNetSeleniumTools/DotNetSeleniumExtras/blob/master/src/PageObjects/PageFactory.cs",
+   "https://github.com/SeleniumHQ/selenium/commit/29b5be0a72331df9ab99e36b05b4c29cf7046f30",
+   "https://github.com/SeleniumHQ/selenium/commit/29b5be0a72331df9ab99e36b05b4c29cf7046f30",
+   "https://titusfortner.com/2021/02/03/page-factory-optimization.html",
+   "https://titusfortner.com/2021/02/03/page-factory-optimization.html",
+   "/acceptance-test-driven-automation/",
+   "https://techbeacon.com/app-dev-testing/6-rules-high-quality-page-object-patterns",
+   "https://www.sales.ultimateqa.com/breeze-lead-magnet-funnelst6erqpv",
+   "https://emojikeyboard.org/copy/Clapping_Hands_Sign_Emoji_%F0%9F%91%8F?utm_source=extlink",
+   "https://github.com/DotNetSeleniumTools/DotNetSeleniumExtras",
+   "https://github.com/SeleniumHQ/selenium/commit/29b5be0a72331df9ab99e36b05b4c29cf7046f30",
+   "https://www.sales.ultimateqa.com/breeze-lead-magnet-funnelst6erqpv",
+   "https://emojikeyboard.org/copy/Clapping_Hands_Sign_Emoji_%F0%9F%91%8F?utm_source=extlink"
+  ]
+ },
+ "exceptions": []
+}

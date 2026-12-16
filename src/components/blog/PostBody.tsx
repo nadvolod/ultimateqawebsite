@@ -6,6 +6,7 @@ import rehypePrettyCode from 'rehype-pretty-code'
 import { Figure } from './Figure'
 import { YouTube } from './YouTube'
 import { Giphy } from './Giphy'
+import { getPage } from '@/lib/pages'
 import { getPost } from '@/lib/posts'
 import { practicePage } from '@/data/practice-pages'
 
@@ -20,7 +21,7 @@ const SITE_SECTIONS = new Set(['', 'blog', 'library'])
 function resolveInternal(href: string): string {
   if (href.startsWith('#')) return href
   const first = href.split(/[?#]/)[0].split('/')[1] ?? ''
-  if (SITE_SECTIONS.has(first) || getPost(first) || practicePage(href.split(/[?#]/)[0])) return href
+  if (SITE_SECTIONS.has(first) || getPost(first) || getPage(first) || practicePage(href.split(/[?#]/)[0])) return href
   return LEGACY_ORIGIN + href
 }
 
@@ -31,6 +32,7 @@ const components = {
   Giphy,
   YouTube,
   a: ({ href = '', ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
+    if (href.startsWith('mailto:')) return <a href={href} {...props} />
     if (!href.startsWith('/') && !href.startsWith('#')) return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
     const resolved = resolveInternal(href)
     return resolved === href ? <Link href={href} {...props} /> : <a href={resolved} {...props} />

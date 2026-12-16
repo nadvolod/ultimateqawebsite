@@ -1,0 +1,55 @@
+{
+ "slug": "allure-testops-hands-on-guide-part-2",
+ "legacyId": 217067,
+ "sourceHash": "7ba3d7f3925da235551b21b6dd8db8efa18613dcf8d814d8df75721f7edd3f96",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {
+   "6fdccfc1c443bc1a46f5b04b219c73b0": [
+    "de8b6ea23dff7f55"
+   ],
+   "915116d463af51cf5cd5affd86376252": [
+    "60aea98a1b5212a2"
+   ],
+   "3a99512d53653160bd3fe02bd980c5e8": [
+    "817b68222b83e60b"
+   ]
+  },
+  "images": 12,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/allure-testops-hands-on-guide-part-2/01-Screenshot-2-1-1024x551.webp": "7a3a558c9cef70f9",
+   "/blog/allure-testops-hands-on-guide-part-2/02-Screenshot-2-3-1024x554.webp": "c669acb7d2f4cefc",
+   "/blog/allure-testops-hands-on-guide-part-2/03-Screenshot-2-2-1024x421.webp": "a47970a8218b5c3a",
+   "/blog/allure-testops-hands-on-guide-part-2/04-Screenshot-2-4-1024x499.webp": "8c746eca3c4c523d",
+   "/blog/allure-testops-hands-on-guide-part-2/05-Screenshot-2-5-2048x1285.webp": "2c296695189e0237",
+   "/blog/allure-testops-hands-on-guide-part-2/06-Screenshot-2-6-1024x374.webp": "7e6b2c97abc9a27f",
+   "/blog/allure-testops-hands-on-guide-part-2/07-Screenshot-2-7-1024x564.webp": "94c9587ac24be51f",
+   "/blog/allure-testops-hands-on-guide-part-2/08-Screenshot-2-8-1024x260.webp": "973f54d385fbc8ff",
+   "/blog/allure-testops-hands-on-guide-part-2/09-Screenshot-2-9-1024x331.webp": "29861f0b4db77394",
+   "/blog/allure-testops-hands-on-guide-part-2/10-Screenshot-2-10-1024x446.webp": "db0c78628d7f793a",
+   "/blog/allure-testops-hands-on-guide-part-2/11-Screenshot-2-11-1024x490.webp": "91b3718f68c4e103",
+   "/blog/allure-testops-hands-on-guide-part-2/12-Screenshot-2-12-1024x404.webp": "33e8ffadbbbe26f8",
+   "/blog/allure-testops-hands-on-guide-part-2/00-Allure-TestOps-Hands-On-guide-from-Qameta-Part-2-Ultimate-QA.webp": "5c5bbdab3b121eef"
+  },
+  "code": [
+   "de8b6ea23dff7f55",
+   "60aea98a1b5212a2",
+   "817b68222b83e60b"
+  ],
+  "links": [
+   "https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_second_post&utm_content=2022-07-01",
+   "#how_to_explain",
+   "#custom_fields_ftw",
+   "#how_to_link_test_cases",
+   "/allure-testops-1",
+   "https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_second_post&utm_content=2022-07-01"
+  ]
+ },
+ "exceptions": []
+}

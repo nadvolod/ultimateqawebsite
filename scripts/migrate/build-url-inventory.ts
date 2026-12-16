@@ -25,6 +25,12 @@ add(locs('author-sitemap.xml'), 'author')
 const attachments = [...locs('attachment-sitemap.xml'), ...locs('attachment-sitemap2.xml')]
 add(attachments, 'attachment')
 add(['/feed/'], 'feed')
+// old addresses that Posts and Pages still link to but no sitemap lists
+for (const item of [...loadPosts(), ...loadPages()])
+  for (const m of item.content.rendered.matchAll(/href=["'](?:https?:\/\/(?:www\.)?ultimateqa\.com)?(\/[\w%-][\w%/.-]*)/g)) {
+    const p = m[1].replace(/\/*$/, '/')
+    if (!/^\/(wp-|cdn-cgi)|\.[a-z\d]{2,4}\/$|%20/i.test(p)) add([p], 'linked')
+  }
 
 const byParent: Record<string, string[]> = {}
 for (const p of attachments) {

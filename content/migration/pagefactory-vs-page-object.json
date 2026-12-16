@@ -1,0 +1,29 @@
+{
+ "slug": "pagefactory-vs-page-object",
+ "legacyId": 218284,
+ "sourceHash": "706bf34c9eedf5fe432e14e2f18c19b5bf1c19ee9fd4e4caefc2fb95dbfe717c",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 0,
+  "code": 2
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/pagefactory-vs-page-object/00-Blog-Posts-11.webp": "87daa5414e198915"
+  },
+  "code": [
+   "6e48cdf732c25c3c",
+   "5e3ece5ac04275a4"
+  ],
+  "links": [
+   "https://www.guru99.com/page-object-model-pom-page-factory-in-selenium-ultimate-guide.html",
+   "/selenium-3-11-released/#Why_not_to_use_PageFactory",
+   "https://titusfortner.com/2021/02/03/page-factory-optimization.html"
+  ]
+ },
+ "exceptions": []
+}

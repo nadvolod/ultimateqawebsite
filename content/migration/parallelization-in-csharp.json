@@ -1,0 +1,63 @@
+{
+ "slug": "parallelization-in-csharp",
+ "legacyId": 216541,
+ "sourceHash": "d4d0fa103d50464ef0f5049155f5790c5b7748ec289262216c0cf2b2471883fa",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {
+   "ea827a8985826fcea92bf765a133b137": [
+    "68e6e343beb468a0"
+   ],
+   "c3a16412c79fd514bf182248232a888a": [
+    "3e01d5077e209a42"
+   ],
+   "a769946f603026b4a0d767126fa2e279": [
+    "2590a04e57fe266a"
+   ],
+   "9c46fc70f3231ab53393331bdfe26e80": [
+    "fcb44a43d15b0694"
+   ],
+   "012dab256c0a848b4de92de89ad56227": [
+    "1cd7ed9bf327222f"
+   ],
+   "9e84c32543fcf66852580167ae8eab68": [
+    "ffe1a67a829e28dc"
+   ],
+   "a4b3faac469150930e07db818988d225": [
+    "cdd0b8de20d781dd"
+   ],
+   "cc023a1d710a4c211381cbdf3982c94e": [
+    "9d1a05eeb2c6a46b"
+   ]
+  },
+  "images": 0,
+  "code": 2
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {},
+  "code": [
+   "68e6e343beb468a0",
+   "3e01d5077e209a42",
+   "2590a04e57fe266a",
+   "fcb44a43d15b0694",
+   "1cd7ed9bf327222f",
+   "5929f440050ef373",
+   "ffe1a67a829e28dc",
+   "cdd0b8de20d781dd",
+   "9d1a05eeb2c6a46b",
+   "7767200b31b54e6e"
+  ],
+  "links": [
+   "https://docs.nunit.org/articles/nunit/writing-tests/attributes/parallelizable.html",
+   "https://github.com/saucelabs-training/demo-csharp/blob/master/SauceExamples/Web.Tests/CrossBrowserData.cs",
+   "https://docs.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-mstest",
+   "/mstest-vs-nunit/",
+   "https://specflow.org/",
+   "https://github.com/saucelabs-training/demo-csharp/tree/master/SauceExamples/DotnetCore/Core.Selenium4.MsTest.Scripts/SpecFlow"
+  ]
+ },
+ "exceptions": []
+}

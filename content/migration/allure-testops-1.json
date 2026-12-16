@@ -1,0 +1,45 @@
+{
+ "slug": "allure-testops-1",
+ "legacyId": 217024,
+ "sourceHash": "18fc9f635a507f69eb8731e0c414b8cb2e1085cf26090318282f5785ec264a41",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 18,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/allure-testops-1/01-1-2-1024x545.webp": "e2a065d71f80b19b",
+   "/blog/allure-testops-1/02-2-1-1024x682.webp": "b884dd5b4e3dd2f6",
+   "/blog/allure-testops-1/03-3-1024x681.webp": "d07d3b5167c2b39c",
+   "/blog/allure-testops-1/04-4-1024x680.webp": "1add6d02139f147a",
+   "/blog/allure-testops-1/05-5-1024x678.webp": "a7f0afb3b8b54d95",
+   "/blog/allure-testops-1/06-6-1024x681.webp": "10ff6f3f00ed7712",
+   "/blog/allure-testops-1/07-7-1024x680.webp": "4b912f8343ff1ede",
+   "/blog/allure-testops-1/08-8-1024x681.webp": "54a5a65368e79478",
+   "/blog/allure-testops-1/09-9-1024x403.webp": "f509feb7b3178602",
+   "/blog/allure-testops-1/10-10-1024x543.webp": "01d96fb7114e00ae",
+   "/blog/allure-testops-1/11-11-1024x543.webp": "8bb5ac44c2078a8c",
+   "/blog/allure-testops-1/12-12-1024x541.webp": "f93a15e05f71d566",
+   "/blog/allure-testops-1/13-13-1024x546.webp": "048ed73b025478fa",
+   "/blog/allure-testops-1/14-14-1024x443.webp": "833902eb92404c7f",
+   "/blog/allure-testops-1/15-15-1024x593.webp": "2fa8fc86b15e0944",
+   "/blog/allure-testops-1/16-16-1024x592.webp": "f8da8bd23a767aa9",
+   "/blog/allure-testops-1/17-17-1024x567.webp": "5c0e0ad6d7c7d32f",
+   "/blog/allure-testops-1/18-18-1024x554.webp": "1d2c9f270ecee7f6",
+   "/blog/allure-testops-1/00-Allure-TestOps-Hands-On-guide-from-Qameta-Part-1-Ultimate-QA.webp": "afb395b2d97c6251"
+  },
+  "code": [],
+  "links": [
+   "https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_first_post&utm_content=2022-06-07",
+   "https://www.google.com/url?q=https://qameta.io/blog/managing-test-cases-the-testops-way-goodbye-folders/&sa=D&source=editors&ust=1653666769781924&usg=AOvVaw1gdisxrJPdU5KrHlOu5ucx",
+   "https://www.google.com/url?q=https://github.com/allure-framework&sa=D&source=editors&ust=1653666769783589&usg=AOvVaw2b-2F95q94TOMePXjqkd_5",
+   "https://www.google.com/url?q=https://qameta.io/?utm_source%3Dultimateqa%26utm_medium%3Dpost%26utm_campaign%3Dultimateqa_first_post%26utm_content%3D2022-06-07&sa=D&source=editors&ust=1653666769783925&usg=AOvVaw3FhTylVzG_TKZhVJJ9NgTG"
+  ]
+ },
+ "exceptions": []
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "allure-testops-hands-on-part-5-dashboards",
+ "legacyId": 217281,
+ "sourceHash": "8d65ec1b958d462c6f86a58c413c57a6d6dce6c25ed6264007fec923fba92fc7",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 8,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/allure-testops-hands-on-part-5-dashboards/01-Screenshot-2022-09-26-at-16-06-44-scaled.webp": "c2e0b4efb913df43",
+   "/blog/allure-testops-hands-on-part-5-dashboards/02-Screenshot-2022-09-26-at-16-12-57-1.webp": "d5d99935ccf4a5f9",
+   "/blog/allure-testops-hands-on-part-5-dashboards/03-Screenshot-2022-09-26-at-16-16-39-1024x577.webp": "25e6c5c83a686eeb",
+   "/blog/allure-testops-hands-on-part-5-dashboards/04-Screenshot-2022-09-27-at-12-21-10-1-scaled.webp": "a9d96bd8c3c66507",
+   "/blog/allure-testops-hands-on-part-5-dashboards/05-Screenshot-2022-09-27-at-12-57-43-scaled.webp": "dcfbf682c1886a2b",
+   "/blog/allure-testops-hands-on-part-5-dashboards/06-Screenshot-2022-09-27-at-11-52-55-scaled.webp": "1a9db8c8ab812785",
+   "/blog/allure-testops-hands-on-part-5-dashboards/07-Screenshot-2022-09-27-at-12-13-58-1-1024x568.webp": "23dcd10cda85d7c3",
+   "/blog/allure-testops-hands-on-part-5-dashboards/08-Screenshot-2022-09-27-at-13-03-03-1-scaled.webp": "e4838de04cc626ed",
+   "/blog/allure-testops-hands-on-part-5-dashboards/00-Allure-TestOps-Hands-On-guide-by-QAmeta-Pt5-1.webp": "995f37c39dee6afc"
+  },
+  "code": [],
+  "links": [
+   "https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_fifth_post",
+   "https://docs.qameta.io/allure-testops/advanced/aql/format/",
+   "https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_fifth_post",
+   "/allure-testops-hands-on-guide-part-4-running-tests/"
+  ]
+ },
+ "exceptions": [
+  {
+   "kind": "embed",
+   "id": "https://ultimateqa.com/allure-testops-hands-on-guide-part-4-running-tests/embed/#?secret=tuuiIdUGBy#?secret=ofWGk8AMEt",
+   "reason": "WordPress post card; its link is kept as text"
+  }
+ ]
+}

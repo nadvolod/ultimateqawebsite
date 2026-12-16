@@ -7,15 +7,26 @@ import { selectCtas } from '@/data/ctas'
 import type { Post } from '@/types'
 import { ArticleView, type RelatedLink } from '@/components/blog/ArticleView'
 import { canonicalUrl } from '@/lib/seo'
+import { getPage, getPages } from '@/lib/pages'
+import { PageView } from '@/components/PageView'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }))
+  return [...getAllPosts(), ...getPages()].map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const post = getPost((await params).slug)
+  const { slug } = await params
+  const page = getPage(slug)
+  if (page)
+    return {
+      title: { absolute: page.seoTitle ?? `${page.title} - Ultimate QA` },
+      description: page.description,
+      alternates: { canonical: canonicalUrl(`/${slug}/`) },
+      robots: page.status === 'draft' ? { index: false, follow: false } : undefined,
+    }
+  const post = getPost(slug)
   if (!post) return {}
   const url = canonicalUrl(`/${post.slug}/`)
   return {
@@ -58,7 +69,10 @@ function readNext(post: Post): RelatedLink[] {
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const post = getPost((await params).slug)
+  const { slug } = await params
+  const page = getPage(slug)
+  if (page) return <PageView page={page} />
+  const post = getPost(slug)
   if (!post) notFound()
 
   const headings = getHeadings(post.body)

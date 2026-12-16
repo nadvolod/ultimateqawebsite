@@ -1,0 +1,68 @@
+{
+ "slug": "automated-atomic-tests",
+ "legacyId": 215919,
+ "sourceHash": "0a208f779aef98dc9064056edd3b0ad8b6c9877a847f61fba7598e4d707b17e5",
+ "source": {
+  "youtube": [
+   "WAwSDb0dKVE",
+   "5XQOK0v_YRE"
+  ],
+  "giphy": [],
+  "gists": {},
+  "images": 7,
+  "code": 16
+ },
+ "published": {
+  "youtube": [
+   "WAwSDb0dKVE",
+   "5XQOK0v_YRE"
+  ],
+  "giphy": [],
+  "images": {
+   "/blog/automated-atomic-tests/01-mia.webp": "10acfb200a2cfe6e",
+   "/blog/automated-atomic-tests/02-Screen-Shot-2021-02-17-at-9-55-51-AM.webp": "fc60b4ebf0ff5bbc",
+   "/blog/automated-atomic-tests/03-Screen-Shot-2021-02-17-at-9-57-48-AM-1024x539.webp": "9badabf10779960d",
+   "/blog/automated-atomic-tests/04-failedTest-1024x516.webp": "c9053dbcf20b0cb6",
+   "/blog/automated-atomic-tests/05-Failed-snapshot-1.webp": "cf6dcfcb242a695d",
+   "/blog/automated-atomic-tests/06-List-1024x197.webp": "2e670b3b71cba998",
+   "/blog/automated-atomic-tests/07-Screen-Shot-2021-02-11-at-7-04-23-PM.webp": "a0f69ad0e36781b8",
+   "/blog/automated-atomic-tests/00-Blog-Posts-8.webp": "6bbc1cdd440fc4f5"
+  },
+  "code": [
+   "b252635db6721ac1",
+   "b929189f7dda1fd5",
+   "9eac11d2cd59d076",
+   "e3cb90f3f1563e09",
+   "82cb166be309681f",
+   "5fce26c00e6cf8a6",
+   "9600de7f11da42aa",
+   "0fb21d4e42b1dda6",
+   "c58a3c6520854cbf",
+   "b3ca8e0b536ef81c",
+   "f516d231f07cdb40",
+   "755d60d183790d92",
+   "00532ed10c7702a2",
+   "305bc2640610534d",
+   "2f0193c2893dbe59",
+   "ac4bb91462a48241"
+  ],
+  "links": [
+   "https://devops.com/4-steps-to-achieve-a-66-reduction-in-test-run-time/",
+   "https://testing.googleblog.com/2020/10/testing-on-toilet-testing-ui-logic.html?",
+   "https://www.nikolay.tech/",
+   "https://jestjs.io/docs/en/snapshot-testing",
+   "https://jestjs.io/docs/en/snapshot-testing",
+   "https://screener.io/",
+   "https://www.learnstorybook.com/intro-to-storybook/react/en/composite-component/",
+   "https://docs.cypress.io/examples/examples/recipes.html#Logging-In",
+   "https://github.com/cypress-io/cypress-example-recipes/blob/master/examples/logging-in__single-sign-on",
+   "https://github.com/cypress-io/cypress-example-recipes/tree/master/examples/logging-in__html-web-forms",
+   "https://github.com/cypress-io/cypress-example-recipes/tree/master/examples/logging-in__jwt",
+   "https://appiumpro.com/editions/7-speeding-up-tests-with-deep-links",
+   "https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/testing_with_xcode/chapters/01-introduction.html",
+   "https://developer.android.com/training/testing/espresso/",
+   "https://reactnative.dev/docs/testing-overview"
+  ]
+ },
+ "exceptions": []
+}

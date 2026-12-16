@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { PRACTICE_PAGES } from '@/data/practice-pages'
 import { TOPICS } from '@/data/topics'
+import { getPages } from '@/lib/pages'
 import { getAllPosts, getNoteMyLifePosts } from '@/lib/posts'
 import { serveUrl } from '@/lib/seo'
 
@@ -13,11 +14,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return [path, post.modified ?? post.date] as const
     })
   )
+  const pages = getPages().filter((p) => p.status !== 'draft')
+  pages.forEach((p) => lastModified.set(`/${p.slug}/`, p.modified))
   const paths = [
     '/',
     '/blog/',
     '/blog/note-my-life/',
     '/library/',
+    ...pages.map((page) => `/${page.slug}/`),
     ...PRACTICE_PAGES.map((page) => page.path),
     ...TOPICS.map((topic) => `/library/topic/${topic.slug}/`),
     ...published.map((post) => (post.section === 'note-my-life' ? `/blog/note-my-life/${post.slug}/` : `/${post.slug}/`)),

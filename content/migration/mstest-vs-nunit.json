@@ -1,0 +1,29 @@
+{
+ "slug": "mstest-vs-nunit",
+ "legacyId": 214769,
+ "sourceHash": "cc453719c6da3ee725d2df6dbb1cd4bf9f90007b8f0590057cd324f6a23263f1",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {
+   "012dab256c0a848b4de92de89ad56227": [
+    "1cd7ed9bf327222f"
+   ]
+  },
+  "images": 0,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {},
+  "code": [
+   "1cd7ed9bf327222f"
+  ],
+  "links": [
+   "https://github.com/nunit/nunit/issues/2573",
+   "https://blog.sanderaernouts.com/running-unit-tests-in-parallel-with-nunit"
+  ]
+ },
+ "exceptions": []
+}

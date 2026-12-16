@@ -1,0 +1,35 @@
+{
+ "slug": "allure-testops-hands-on-guide-part-4-running-tests",
+ "legacyId": 217255,
+ "sourceHash": "d4d9fd494e14583bd8c197f6ee8eba28f3d9370a756c656b506c496d1f9f2d9c",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 10,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/01-Screenshot-1.webp": "db47eacfe9451e2f",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/02-Screenshot-2.webp": "23f6e513335ae688",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/03-Screenshot-3.webp": "a6429a9c964bef7a",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/04-Screenshot-4-scaled.webp": "dcda7b74245eb3f4",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/05-Screenshot-5-scaled.webp": "da2b41a65fb36428",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/06-Screenshot-7-scaled.webp": "090d13ed75e8390a",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/07-Screenshot-8-scaled.webp": "0d5b3e84298b4489",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/08-Screenshot-9-scaled.webp": "5056cf872e623330",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/09-Screenshot-10-scaled.webp": "50f949620ed28ff3",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/10-Screenshot-11-scaled.webp": "476ece786415732c",
+   "/blog/allure-testops-hands-on-guide-part-4-running-tests/00-Allure-TestOps-Hands-On-guide-by-QAmeta-WP-Featured-Image-2.webp": "1993fd15714b5e56"
+  },
+  "code": [],
+  "links": [
+   "https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_third_post&utm_content=2022-07-20",
+   "https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_fourth_post"
+  ]
+ },
+ "exceptions": []
+}

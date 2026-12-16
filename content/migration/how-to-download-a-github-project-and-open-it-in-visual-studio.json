@@ -1,0 +1,87 @@
+{
+ "slug": "how-to-download-a-github-project-and-open-it-in-visual-studio",
+ "legacyId": 154,
+ "sourceHash": "874128895fb5024fc31968e718f0cf1e52510ffbd7d0d9dcc1a18862bfea78f6",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 12,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/how-to-download-a-github-project-and-open-it-in-visual-studio/00-top-20mobileapps.webp": "5cfd827a34693246"
+  },
+  "code": [],
+  "links": [
+   "https://github.com/nadvolod/LightPomFrameworkTutorial",
+   "http://chromedriver.storage.googleapis.com/index.html",
+   "https://www.udemy.com/selenium-with-c"
+  ]
+ },
+ "exceptions": [
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/1.png",
+   "reason": "unavailable: offline and not cached: images/f64566b1201412762704c71a8159298ae615e14322c22530a3f204d47a0eb5b6"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/2-1024x334.png",
+   "reason": "unavailable: offline and not cached: images/4facab2d2a0435d796b790c287418ee714232c2bb7feed9b173b401bf16980db"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/3-797x1024.png",
+   "reason": "unavailable: offline and not cached: images/cf8bc397f3f00edc0f38012a73b4b0842890cd7fbc17a0909c43fa68268a54af"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/4-1024x636.png",
+   "reason": "unavailable: offline and not cached: images/7de7f59aeaf882a4e506e70d45ede3ffd2523538cbd695ed3a0fdd06e6a576ec"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/5-1024x320.png",
+   "reason": "unavailable: offline and not cached: images/51bffab36732cf0e13e153c14c8654470a9cc7b416c4c46e305b80b22d969223"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/6-1024x548.png",
+   "reason": "unavailable: offline and not cached: images/711f63f17f31be98b3b42937656bc7546c64c8b131438ac5f451769cf72ff973"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/7-1024x795.png",
+   "reason": "unavailable: offline and not cached: images/ab2c000312c86a2961d83be54954d26d927dc9541c34463f1a1a1a7ea1e29af3"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/8-1011x1024.png",
+   "reason": "unavailable: offline and not cached: images/88014ae7d71377c19ecfb9c4e3beb100a1b11901100f0655e97dfcc08a5f4387"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/9-1024x219.png",
+   "reason": "unavailable: offline and not cached: images/0a7afe6c611e247d130bb238441bdac8223c560a7595a04426703a1f92f58efc"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/10-795x1024.png",
+   "reason": "unavailable: offline and not cached: images/4992a8e97a508226943041d012388d898f88dbc65141f57381bb6b914d831b94"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/11-1024x416.png",
+   "reason": "unavailable: offline and not cached: images/3191c2a1689ba76eb4ae1329c6cfd7910ab3bb0f26fb6937980aaa78982a70fc"
+  },
+  {
+   "kind": "image",
+   "id": "http://www.qtptutorial.net/wp-content/uploads/2015/10/12-1024x229.png",
+   "reason": "unavailable: offline and not cached: images/8560cd84d40461789cc2dc0c9cd21c494a35b46a0702dfc47400e2d04a6a6b1f"
+  }
+ ]
+}

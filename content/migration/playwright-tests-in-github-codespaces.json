@@ -1,0 +1,29 @@
+{
+ "slug": "playwright-tests-in-github-codespaces",
+ "legacyId": 217755,
+ "sourceHash": "b0fcf0c8f7179bfcd984213f6b4b5976412241007eee5c10de60d673dffb674d",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 0,
+  "code": 4
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/playwright-tests-in-github-codespaces/00-Blog-Posts-1.webp": "1df23669f220e2a1"
+  },
+  "code": [
+   "0739b1fd70db7351",
+   "c7402bb94a6f0b00",
+   "da586b26e0537f19",
+   "7a45c86c15612aaa"
+  ],
+  "links": [
+   "https://example.com"
+  ]
+ },
+ "exceptions": []
+}

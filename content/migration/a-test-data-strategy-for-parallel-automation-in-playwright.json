@@ -1,0 +1,56 @@
+{
+ "slug": "a-test-data-strategy-for-parallel-automation-in-playwright",
+ "legacyId": 218687,
+ "sourceHash": "f5d3d5863d1ada10fc31be66ec1b165948972ec20e90b873ab7cd8d674140ca1",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 1,
+  "code": 7
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/a-test-data-strategy-for-parallel-automation-in-playwright/00-Blog-Posts-5.webp": "367780c9f4238900"
+  },
+  "code": [
+   "d2ae1c8aa49c6610",
+   "8fe91c1bac079f12",
+   "582db86655d810ca",
+   "789dc2aa75dceaa3",
+   "6552e3a0ffcd6b29",
+   "d8af2de1df0f4eaa",
+   "e440d9a9cfe8a9a3"
+  ],
+  "links": [
+   "/api-testing-playwright/",
+   "https://www.npmjs.com/package/@faker-js/faker",
+   "/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/",
+   "/blog"
+  ]
+ },
+ "exceptions": [
+  {
+   "kind": "form",
+   "id": "wpforms-218688",
+   "reason": "WordPress form plugin; the site has its own CTAs"
+  },
+  {
+   "kind": "image",
+   "id": "https://ultimateqa.com/wp-content/plugins/wpforms-lite/assets/images/submit-spin.svg",
+   "reason": "part of a form"
+  },
+  {
+   "kind": "embed",
+   "id": "https://ultimateqa.com/api-testing-playwright/embed/#?secret=rkUVPiDue1#?secret=FbNIHZMIjO",
+   "reason": "WordPress post card; its link is kept as text"
+  },
+  {
+   "kind": "embed",
+   "id": "https://ultimateqa.com/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/embed/#?secret=9omMRwsg3k#?secret=1yDiGD7uqG",
+   "reason": "WordPress post card; its link is kept as text"
+  }
+ ]
+}

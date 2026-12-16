@@ -1,0 +1,57 @@
+{
+ "slug": "playwright-reporters-how-to-integrate-with-azure-devops-pipelines",
+ "legacyId": 217718,
+ "sourceHash": "dde7bf625cbe99c97b4a17c2d296ece18c2b74cde4c02bc62c94938fdbdbd9f4",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 12,
+  "code": 4
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/03-Captura-de-Tela-2023-07-27-as-15-56-12-1024x343.webp": "638e6779509846ef",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/04-19-07-2024-17-28-33-REC.webp": "6fb3ef3e440d1e8c",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/05-19-07-2024-17-33-00-REC.webp": "a9af08c6243594a6",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/06-19-07-2024-17-46-23-REC-1024x587.webp": "00d2010bc2dc1c9a",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/07-Captura-de-Tela-2023-07-27-as-16-02-10-1024x241.webp": "3bb079f3506edc31",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/09-Captura-de-Tela-2023-07-27-as-16-02-31.webp": "f029e82445b87707",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/10-Captura-de-Tela-2023-07-27-as-16-02-47.webp": "61b0cbd8870235d7",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/11-Captura-de-Tela-2023-07-27-as-16-03-11.webp": "5c0f3f3e4144fc48",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/12-Captura-de-Tela-2023-07-27-as-16-03-28.webp": "ce6d3631adb957f3",
+   "/blog/playwright-reporters-how-to-integrate-with-azure-devops-pipelines/00-Blog-Posts-8-copia.webp": "88782006761ebb48"
+  },
+  "code": [
+   "da1fcdd9288b4c41",
+   "bdfa43fe5aaad525",
+   "a9f1195a42c3c26f",
+   "49c75278b5011afa"
+  ],
+  "links": [
+   "https://github.com/microsoft/playwright/issues/15148",
+   "https://github.com/JakubRumpca/azure-pipeline-html-report/issues/26",
+   "https://www.npmjs.com/package/playwright-trx-reporter?activeTab=readme",
+   "https://www.npmjs.com/package/playwright-trx-reporter?activeTab=readme"
+  ]
+ },
+ "exceptions": [
+  {
+   "kind": "image",
+   "id": "https://lh6.googleusercontent.com/Y6KUXW19GkqZO5cn7TUhleTftdmeBi_nGp5NjtVmqQkYH0oOiBM0vdXQ_jDNwR4Borl5DFOL53G-l8gg3NqpdD9g_84gAgrO_Itc8yCe0izVAY52-eCZ_SY1CXZf8ln2ZIZqQAakF9Cls4ozvyxQK8M",
+   "reason": "unavailable: offline and not cached: images/b5cf4d5fded78b0504045531a4531883fdd07241e23bbd26c4c4c7fa4c1d07ff"
+  },
+  {
+   "kind": "image",
+   "id": "https://lh4.googleusercontent.com/-7W16G6rjwuAlKIkhmtyELZpi8cxaMu1QhXXFYBOR202_R3wEhXmiK5ZsDMMUaomn73Hs9EfAHSZEsIOneK4Xyf-ReTU-hyT---O0YuvZjWbj5vOv7QKeBAtyAh-cEhhX-847FPreRSoNgWpocA-v8w",
+   "reason": "unavailable: offline and not cached: images/4107173b01628c7102e91bbe04f4b00d5db1cb69cf728cc73b2dfd5aee189b1a"
+  },
+  {
+   "kind": "image",
+   "id": "https://lh3.googleusercontent.com/lA9QKvhe-4rgYZ1qACtng2JjwMpfX5-7d9x0B6E7iHLncsYTUWJpkgus1Vlc1xW4yD0VtiGA_ocpaAyqtQ3-ZLyEfi0tw8YFWELQUsYWDmOfZ5cbKXdLV2SlvMMiSVhcCA18v5BAhZoM9Urv8xiU7j0",
+   "reason": "unavailable: offline and not cached: images/af959a6e200e09e5428e0ab7dfcbb60e1c101fd8536d10658fb643d1d808f4e9"
+  }
+ ]
+}

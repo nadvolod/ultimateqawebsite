@@ -1,0 +1,48 @@
+{
+ "slug": "how-to-create-customizable-dashboards-in-azure-devops",
+ "legacyId": 217749,
+ "sourceHash": "b27375967d06274107695e908ad514d4ba5677f994446eda8b7d7de5c3cf0d51",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 9,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/how-to-create-customizable-dashboards-in-azure-devops/03-Captura-de-Tela-2023-07-27-as-21-28-52.webp": "3a4e37df1d04c23a",
+   "/blog/how-to-create-customizable-dashboards-in-azure-devops/05-Captura-de-Tela-2023-07-27-as-21-29-24.webp": "e63e166cd95ab72c",
+   "/blog/how-to-create-customizable-dashboards-in-azure-devops/06-Captura-de-Tela-2023-07-27-as-21-29-44-1024x506.webp": "e4629fa7031585c9",
+   "/blog/how-to-create-customizable-dashboards-in-azure-devops/08-Captura-de-Tela-2023-10-21-as-20-17-04-1024x497.webp": "427898cf77bb7e31",
+   "/blog/how-to-create-customizable-dashboards-in-azure-devops/09-Captura-de-Tela-2023-10-21-as-20-17-23-1024x487.webp": "0bba359644c72569",
+   "/blog/how-to-create-customizable-dashboards-in-azure-devops/00-Blog-Posts-10.webp": "6f4556686d3f466d"
+  },
+  "code": [],
+  "links": []
+ },
+ "exceptions": [
+  {
+   "kind": "image",
+   "id": "https://lh4.googleusercontent.com/30cvL2ysm5GUGrS_FRUkz-TgMPicHBJTh97dFsLr5X09h0acwFA3qv8pZRPAAAb0GQh7_5qReNeWc9Lg-ZlYGi7QZADAzZc2yTiXuTea_R3JHR0Izd2kfyot_n3DxMm4Zt9DdDC6c4hKyjJh8XUPAC8",
+   "reason": "unavailable: offline and not cached: images/967a94db1b0892f539dc81a429b587cb8b70cecd12057e5efd7f0b09830feed1"
+  },
+  {
+   "kind": "image",
+   "id": "https://lh5.googleusercontent.com/0Dx3tjYZhqjFpo5Zp2BAPaVvtJp9yeqRHylJ585HmB-XsPofPtChu1IVKtjnX-B2obTn81NCXmw85yWBzK3wLVh_TtWaQZdJKOvjFGM8JTu_zbL4Xs0P8zud9bVh2FW01zc9liRYSZJIpTFKiQJP-X0",
+   "reason": "unavailable: offline and not cached: images/75863945bc7797dd088a2027f8599a4877312817eafb510341f586f7222aaa97"
+  },
+  {
+   "kind": "image",
+   "id": "https://lh4.googleusercontent.com/BuxePJo-EEJLGv8Nw1bNcYDqa5UFmfY6p3e_2WeLpAnAt_p3SFp0Kzh59d9f0tasQv7HZu-s7bkJavRTfNmNPn7ykjlwblnuGsjGo_zfkfu5AE3voIQ1nJSAs25rVnwy6S17m1b_7z7SIz9Zyx70bU8",
+   "reason": "unavailable: offline and not cached: images/2e26f10a6a07b8a3801df3a9b26ae9aee999d6d61b283ee271a19f7a10f0d76a"
+  },
+  {
+   "kind": "image",
+   "id": "https://lh3.googleusercontent.com/mbtWJ-YZ8SjW9ioNfn5-Ux7oFd3zM7c5a1kYQzWA7g1801AcNyJscKvHFGH9GEy4bXrzBZ-9n3iaERuBKJCbIyeEgo2WVQcAR6SccayWBehFyx8YkoAT_TRQOlTf_mVO46h4Qmq1sCSbSeYsa7JU4lE",
+   "reason": "unavailable: offline and not cached: images/986468b853c7907717be1d8453fc7dfa86e24a24da3b87b8f4c3b759c40aa5cd"
+  }
+ ]
+}
