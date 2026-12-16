@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // src/middleware.ts adds the slash itself, together with any Legacy redirect, so old URLs take one hop
   skipTrailingSlashRedirect: true,
+  outputFileTracingIncludes: { '/api/practice-form': ['./public/practice/pages/*.html'] },
   async rewrites() {
     return {
       // Practice Pages are frozen static HTML (ADR 0002); serve them before any app route can match
