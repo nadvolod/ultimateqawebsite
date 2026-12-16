@@ -1,3 +1,5 @@
+import fs from 'node:fs/promises'
+import path from 'node:path'
 import { DIVI_SUCCESS_MESSAGE, practicePage } from '@/data/practice-pages'
 
 /**
@@ -12,8 +14,8 @@ export async function POST(request: Request) {
 
   const form = await request.formData()
   const submitted = [...form.keys()].map((k) => k.match(/^et_pb_contactform_submit_(\d+)$/)?.[1]).find(Boolean)
-  const res = await fetch(new URL(`/practice/pages/${page.key}.html`, request.url))
-  let html = await res.text()
+  // read from disk (bundled by next.config.ts): fetching our own URL returns a login page on protected previews
+  let html = await fs.readFile(path.join(process.cwd(), 'public/practice/pages', `${page.key}.html`), 'utf8')
   if (submitted !== undefined) html = withSuccessMessage(html, Number(submitted))
   return new Response(html, { headers: { 'content-type': 'text/html; charset=UTF-8' } })
 }
