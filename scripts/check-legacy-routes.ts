@@ -13,7 +13,8 @@ import { EXTERNAL_HOSTS } from '../src/lib/legacy'
 
 const ROOT = path.resolve(__dirname, '..')
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'))
-const mdx = (dir: string) => fs.readdirSync(path.join(ROOT, 'content', dir)).filter((f) => f.endsWith('.mdx'))
+const mdx = (dir: string) =>
+  fs.readdirSync(path.join(ROOT, 'content', dir)).filter((f) => f.endsWith('.mdx') && matter(fs.readFileSync(path.join(ROOT, 'content', dir, f), 'utf8')).data.status !== 'draft')
 
 const ids: Record<string, string> = {}
 for (const f of mdx('posts')) {
@@ -36,13 +37,25 @@ const owned = [
   ...TOPICS.map((t) => `/library/topic/${t.slug}/`),
   ...PRACTICE_PAGES.map((p) => p.path),
   ...mdx('posts').map((f) => `/${f.replace(/\.mdx$/, '')}/`),
+  ...mdx('pages').map((f) => `/${f.replace(/\.mdx$/, '')}/`),
   ...mdx('note-my-life').map((f) => `/blog/note-my-life/${f.replace(/\.mdx$/, '')}/`),
 ]
 const routes = new Set(owned)
 const failures = owned.filter((r, i) => owned.indexOf(r) !== i).map((r) => `${r} is served by two routes`)
 if (fs.readFileSync(postsFile, 'utf8') !== expected) failures.push('src/data/legacy/posts.json is out of date; run npm run migrate:routes')
 
-const { redirects, gone } = read('src/data/legacy/redirects.json') as { redirects: Record<string, string>; gone: string[] }
+const mapFile = path.join(ROOT, 'src/data/legacy/redirects.json')
+const map = read('src/data/legacy/redirects.json') as { redirects: Record<string, string>; waiting: Record<string, string>; gone: string[] }
+for (const [from, to] of Object.entries(map.waiting)) {
+  if (!routes.has(to)) continue
+  if (!process.argv.includes('--write')) failures.push(`${from} → ${to} can be switched on; run npm run migrate:routes`)
+  else {
+    map.redirects[from] = to
+    delete map.waiting[from]
+  }
+}
+if (process.argv.includes('--write')) fs.writeFileSync(mapFile, `${JSON.stringify(map, null, 2)}\n`)
+const { redirects, gone } = map
 for (const [from, to] of Object.entries(redirects)) {
   if (!/^\/.*\/$/.test(from)) failures.push(`${from} must start and end with a slash`)
   if (routes.has(from)) failures.push(`${from} redirects but is also a real page`)

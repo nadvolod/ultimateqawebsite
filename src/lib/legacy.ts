@@ -6,7 +6,9 @@ import { explicitTopicForCategory } from '@/data/topics'
 /**
  * Where a Legacy URL goes when this site does not serve it directly (ADR 0001).
  *
- * - redirects.json     reviewed decisions: exact path → destination (a path here, or a URL on EXTERNAL_HOSTS), and paths that are gone for good (410)
+ * - redirects.json     reviewed decisions: exact path → destination (a path here, or a URL on EXTERNAL_HOSTS),
+ *                      and paths that are gone for good (410). `waiting` holds redirects WordPress already does whose
+ *                      destination is not migrated yet; `npm run migrate:routes` turns them on once it is.
  * - posts.json         WordPress post id → slug, for migrated Posts only (written by check-legacy-routes.ts --write)
  * - attachments.json   parent slug → its attachment page slugs, from the Archive's sitemaps
  *

@@ -26,7 +26,12 @@ const OWN_HOSTS = new Set(['ultimateqa.com', 'www.ultimateqa.com', 'home.ultimat
 
 const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/legacy-urls.json'), 'utf8')) as Record<string, string>
 const titles = new Map(
-  fs.readdirSync(path.join(ROOT, 'content/posts')).map((f) => [`/${f.replace(/\.mdx$/, '')}/`, String(matter(fs.readFileSync(path.join(ROOT, 'content/posts', f), 'utf8')).data.title)])
+  ['content/posts', 'content/pages'].flatMap((dir) =>
+    fs.readdirSync(path.join(ROOT, dir)).flatMap((f): [string, string][] => {
+      const { data } = matter(fs.readFileSync(path.join(ROOT, dir, f), 'utf8'))
+      return data.status === 'draft' ? [] : [[`/${f.replace(/\.mdx$/, '')}/`, String(data.title)]]
+    })
+  )
 )
 const APP = /^\/(?:|blog\/(?:note-my-life\/)?|library\/(?:topic\/[\w-]+\/)?|feed\/)$/
 
