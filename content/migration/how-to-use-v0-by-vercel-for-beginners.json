@@ -1,0 +1,41 @@
+{
+ "slug": "how-to-use-v0-by-vercel-for-beginners",
+ "legacyId": 218839,
+ "sourceHash": "bd7e79631e4ff73baa320046a0f5523ae7759a44e7eb377405f2b90d21607798",
+ "source": {
+  "youtube": [
+   "-Zdsg6gT3-Q"
+  ],
+  "giphy": [],
+  "gists": {},
+  "images": 9,
+  "code": 0
+ },
+ "published": {
+  "youtube": [
+   "-Zdsg6gT3-Q"
+  ],
+  "giphy": [],
+  "images": {
+   "/blog/how-to-use-v0-by-vercel-for-beginners/01-32637c51-5367-4070-ac9a-f8e0e42997ef.webp": "360ad09c23ec45b6",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/02-228f4463-78e4-4370-9dc1-6bf4d69e387a.webp": "862852831c479a42",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/03-16bd4d2a-9395-4a2d-8202-9bf77832a6f4.webp": "67088473f71b72f0",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/04-c98349e7-00e2-46a9-bdaf-50ea0a87a22a.webp": "b550d3e574729ff2",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/05-03b5ba45-6ced-4d4f-ad50-7b2abc682ef0.webp": "a988a9507467809a",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/06-bafd2196-aa73-445e-9f90-c512df3d8f35.webp": "30df68da4d3cab4e",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/07-fdd09bf6-6026-4d88-ae37-bffcd722c21c.webp": "49bbe918a078a69d",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/08-57089b15-05f1-45f3-8aff-d31c4510db93.webp": "c82a29b5e40a1895",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/09-4857fe0f-fc40-41ce-8a88-6f831e548f53.webp": "e41efb9ec60138de",
+   "/blog/how-to-use-v0-by-vercel-for-beginners/00-vercel-v0-thumbnail.webp": "6e36e6f918a8ab5c"
+  },
+  "code": [],
+  "links": [
+   "/library/topic/web-development/",
+   "/library/topic/ai-testing/",
+   "https://ultimateqa.kit.com/js-testing-tips",
+   "https://v0.dev/",
+   "/automation"
+  ]
+ },
+ "exceptions": []
+}
