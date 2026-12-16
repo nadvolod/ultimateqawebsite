@@ -1,7 +1,7 @@
 /**
  * Propose Keep, Merge or Retire for every Post and Page on the Legacy Site, for Nikolay to review.
  *
- *   npx tsx scripts/migrate/triage.ts [--analytics <Google Analytics Pages and screens.csv>] [--pages <Search Console Pages.csv>] [--links <Top linked pages.csv>] [--report <convert report.json>]
+ *   npx tsx scripts/migrate/triage.ts [--analytics <Google Analytics Pages and screens.csv>] [--pages <Search Console Pages.csv>] [--links <Top linked pages.csv>] [--report <convert report.json>] [--keep-views <minimum>]
  *
  * Writes triage.csv to the private Archive, never to this repository: it holds traffic data.
  * Missing data stays "unknown". Without traffic the script proposes Keep for anything that converts cleanly, and
@@ -103,6 +103,11 @@ const wordCount = (html: string, slug: string) =>
   htmlToMdx(html, slug).markdown.replace(/\uE000\d+\uE001/g, ' ').replace(/\[\/?et_pb_[^\]]*\]/g, ' ').replace(/\]\([^)]*\)/g, ' ').match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu)?.length ?? 0
 
 const THIN = 100
+/** With --analytics, posts under this many views go to Review unless one of our own pages links to them. */
+const KEEP_VIEWS = Number(arg('keep-views') ?? 0)
+if (!Number.isFinite(KEEP_VIEWS) || (KEEP_VIEWS && !views)) throw new Error('--keep-views needs a number and --analytics')
+const pagesDir = path.join(ROOT, 'content/pages')
+const ownPages = fs.readdirSync(pagesDir).map((f) => fs.readFileSync(path.join(pagesDir, f), 'utf8')).join('\n')
 /** Pages this app already replaces with one of its own. */
 const REPLACED = new Set(['/', '/blog/'])
 const rows: Row[] = [...posts.map((p) => ['post', p] as const), ...pages.map((p) => ['page', p] as const)].map(([type, item]) => {
@@ -122,6 +127,11 @@ const rows: Row[] = [...posts.map((p) => ['post', p] as const), ...pages.map((p)
     const left = (fs.readFileSync(path.join(STAGING, 'content/posts', `${item.slug}.mdx`), 'utf8').match(/<Figure /g) ?? []).length
     proposed = 'Review'
     reason = [missing && `${missing} images can no longer be downloaded, ${left} remain`, other && `${other} other notes in the conversion report`].filter(Boolean).join('; ')
+  }
+  const seen = views?.get(url)
+  if (KEEP_VIEWS && type === 'post' && reason === 'Converts cleanly' && (seen ?? 0) < KEEP_VIEWS) {
+    if (ownPages.includes(`](${url})`)) reason = 'Converts cleanly; linked from one of our pages'
+    else [proposed, reason] = ['Review', `Converts cleanly, but ${seen === undefined ? 'is not in the Analytics export' : `has only ${seen} views`}`]
   }
   return {
     url, id: String(item.id), type,
