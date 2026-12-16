@@ -1,0 +1,36 @@
+{
+ "slug": "unlocking-the-power-of-gpt-5-a-deep-dive-into-its-coding-testing-and-automation-prowess",
+ "legacyId": 218830,
+ "sourceHash": "a3267e76e4436c401e26ee833cfea28189c5b55d7be93186b532d72c2559297f",
+ "source": {
+  "youtube": [
+   "EdsdensLZao"
+  ],
+  "giphy": [],
+  "gists": {},
+  "images": 4,
+  "code": 0
+ },
+ "published": {
+  "youtube": [
+   "EdsdensLZao"
+  ],
+  "giphy": [],
+  "images": {
+   "/blog/unlocking-the-power-of-gpt-5-a-deep-dive-into-its-coding-testing-and-automation-prowess/01-1f1156e9-e70f-458e-9ceb-812ddff5633e.webp": "d9f2a0a661969d0a",
+   "/blog/unlocking-the-power-of-gpt-5-a-deep-dive-into-its-coding-testing-and-automation-prowess/02-fbf115c9-3a17-4ab9-863b-23b90f3a675b.webp": "d52552d21ec1bcec",
+   "/blog/unlocking-the-power-of-gpt-5-a-deep-dive-into-its-coding-testing-and-automation-prowess/03-65424204-ad62-4c81-9b3c-4f7307db585d.webp": "e4ff018a469d3739",
+   "/blog/unlocking-the-power-of-gpt-5-a-deep-dive-into-its-coding-testing-and-automation-prowess/04-24cd3e2b-1d55-4c05-a613-748993ca786d.webp": "812f80cf50d20696",
+   "/blog/unlocking-the-power-of-gpt-5-a-deep-dive-into-its-coding-testing-and-automation-prowess/00-GPT-NOVA.webp": "f892b09657433f4d"
+  },
+  "code": [],
+  "links": [
+   "/library/topic/test-automation/",
+   "/",
+   "/library/topic/test-automation/",
+   "/library/topic/test-automation/",
+   "https://ultimateqa.kit.com/js-testing-tips"
+  ]
+ },
+ "exceptions": []
+}

@@ -1,11 +1,11 @@
 {
   "redirects": {
     "/automation-program-from-scratch/": "/daily-time-savings/",
-    "/fake-pricing-page/": "/automation/fake-pricing-page/"
+    "/fake-pricing-page/": "/automation/fake-pricing-page/",
+    "/bank-decreases-testing-speed/": "/reduces-feedback-cycle/",
+    "/explicit-wait-vs-implicit-wait-selenium-webdriver/": "/explicit-and-implicit-waits/"
   },
   "waiting": {
-    "/bank-decreases-testing-speed/": "/reduces-feedback-cycle/",
-    "/explicit-wait-vs-implicit-wait-selenium-webdriver/": "/explicit-and-implicit-waits/",
     "/selenium-webdriver-introduction/": "/selenium-webdriver-introduction-and-pre-requisites/"
   },
   "gone": []

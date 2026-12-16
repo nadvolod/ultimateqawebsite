@@ -1,0 +1,41 @@
+{
+ "slug": "revolutionizing-test-automation-with-vibium-ai-jason-huggins",
+ "legacyId": 218861,
+ "sourceHash": "64ff17fdaed914b20067d988584905229e3be1996e072a7fcee784358baa5673",
+ "source": {
+  "youtube": [
+   "rxykGnFAiWE"
+  ],
+  "giphy": [],
+  "gists": {},
+  "images": 9,
+  "code": 0
+ },
+ "published": {
+  "youtube": [
+   "rxykGnFAiWE"
+  ],
+  "giphy": [],
+  "images": {
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/01-81ba340c-3bfe-4e68-ac10-a0f4fbf48003.webp": "b3e3bc813aace92d",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/02-0a211e23-0e5e-4d08-98c4-84e92fa1ae4a.webp": "7af7ba76062306c4",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/03-b0f67b97-5d02-46d1-8825-361d6ac1c46f.webp": "cc55c4fd421b36c7",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/04-367919e7-a33d-40c0-8b8c-304af424eb38.webp": "a54265c9d6a5dd63",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/05-98ca90dc-0bd3-4fde-b3b8-73db1878c62e.webp": "96593cac9ef190e7",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/06-60a25063-1788-4e7a-83d0-5809b8366d88.webp": "8bd066c271715953",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/07-05ddf4ee-d75b-4371-bf6a-b6fb32734e82.webp": "a06fe2bc6d815fdd",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/08-9fed65df-5db1-4432-a7eb-4097c4321399.webp": "45341f8ae2098d02",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/09-7abfa403-b5fd-4d51-9af6-488f1d6f05f7.webp": "dfbba522f8f9fafb",
+   "/blog/revolutionizing-test-automation-with-vibium-ai-jason-huggins/00-Vibium.webp": "87cfddce3913c462"
+  },
+  "code": [],
+  "links": [
+   "/",
+   "/library/topic/ai-testing/",
+   "https://ultimateqa.kit.com/js-testing-tips",
+   "/library/topic/test-automation/",
+   "/library/topic/test-automation/"
+  ]
+ },
+ "exceptions": []
+}

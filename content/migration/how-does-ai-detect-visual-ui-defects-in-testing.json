@@ -1,0 +1,26 @@
+{
+ "slug": "how-does-ai-detect-visual-ui-defects-in-testing",
+ "legacyId": 218743,
+ "sourceHash": "25edf745e88ac63041a1a91b386521a1c266adf4627dc8a71fe941239507bdb6",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 0,
+  "code": 0
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/how-does-ai-detect-visual-ui-defects-in-testing/00-image-1.webp": "7e98f6d11383c7ad"
+  },
+  "code": [],
+  "links": [
+   "https://www.functionize.com/automated-testing/ai-testing-101",
+   "/live-website-testing-with-cypress-and-happo-automated-black-box-testing/",
+   "https://knowledge.hubspot.com/workflows/test-your-workflow"
+  ]
+ },
+ "exceptions": []
+}

@@ -1,0 +1,28 @@
+{
+ "slug": "temporal-activities-should-delegate",
+ "legacyId": 218889,
+ "sourceHash": "e0690bb6f1abd84cbf5e8f4a552ffe9a71d59aaec4ba572625c60111b160583d",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 0,
+  "code": 3
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/temporal-activities-should-delegate/00-temporal-activities.webp": "4c8a755599f2e29a"
+  },
+  "code": [
+   "f86f76c92c962fc5",
+   "ff9ef89daa04722b",
+   "67e630b615c14947"
+  ],
+  "links": [
+   "https://github.com/nadvolod/order-processing-agents/blob/main/order-agents/src/main/java/com/nadvolod/order/fraud/README.md"
+  ]
+ },
+ "exceptions": []
+}

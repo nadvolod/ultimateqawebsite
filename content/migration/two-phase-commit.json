@@ -1,0 +1,24 @@
+{
+ "slug": "two-phase-commit",
+ "legacyId": 219570,
+ "sourceHash": "3a783aa1a8ae6b4e554c558bfba8cf25cfcb8eda97bbe23166bc42dfd9ed463b",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 0,
+  "code": 1
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/two-phase-commit/00-what-is-a-two-phase-commit-2160x1350-1.webp": "e0f31d793baace81"
+  },
+  "code": [
+   "551893ea7ac3163d"
+  ],
+  "links": []
+ },
+ "exceptions": []
+}

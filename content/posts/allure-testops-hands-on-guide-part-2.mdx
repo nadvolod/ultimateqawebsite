@@ -1,0 +1,304 @@
+---
+title: "Allure TestOps Hands-On Guide: Part 2"
+description: "Understand more about Allure TestOps and all the steps needed to set up an Allure TestOps instance to work."
+seoTitle: "Allure TestOps Hands-On guide: First Part - Ultimate QA"
+date: "2022-06-30T05:00:00Z"
+modified: "2022-06-29T14:45:37Z"
+topic: "test-automation"
+image: "/blog/allure-testops-hands-on-guide-part-2/00-Allure-TestOps-Hands-On-guide-from-Qameta-Part-2-Ultimate-QA.webp"
+legacyId: 217067
+legacyCategories: ["automation-tools"]
+---
+
+Testing in DevOps is not a trivial process, as it requires continuous testing, automated analysis, and fast-paced release verification. So TestOps, being a subset of DevOps focused on these tasks, is a set of technologies and approaches that brings testing documentation automation, test execution on CI/C, full control over automated testing via reporting, and defect management.
+
+***This is the second post in a series. Today, we’ll talk about how to automate data slice analytics generation and build two-way communication between testing and the issue-tracker with*** [***Allure TestOps***](https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_second_post&utm_content=2022-07-01) ***metadata management.***
+
+***Why is it important? Automated tests don’t talk, so we need to know as much as possible about the run, the suite, the environment, the feature, and the issue.***
+
+    
+    -   [How to explain what you need to Allure TestOps?](#how_to_explain)
+    
+    -   [Custom Fields FTW! How to build custom trees and additional UI marks for tests](#custom_fields_ftw)
+    -   [How to link test cases with JIRA](#how_to_link_test_cases)
+
+<a id="how_to_buid" />
+
+## How to build detailed, flexible and scalable data structure for automated testing
+
+* * *
+
+In the [first post](/allure-testops-1), we created our first test suite, analyzed it, and created the testing documentation. The whole idea of getting things done the TestOps way is to keep everything clean and compact.
+
+With this logic, the test itself is the best place to keep the information about the test. Along with the usual testing frameworks properties, Allure works with additional metadata via code annotations:
+
+```java title="IssuesRestTest.java"
+package io.qameta.allure;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Tags;
+import org.junit.jupiter.api.Test;
+
+/**
+ * @author eroshenkoam (Artem Eroshenko).
+ */
+
+    @Test
+    @TM4J("AE-T7")
+    @JiraIssue("AE-2")
+    @Microservice("Repository")
+    @Story("Close existing pull request")
+    @Tags({@Tag("web"), @Tag("regress")})
+    @DisplayName("Deleting existing issue for authorized user")
+
+    public void shouldClosePullRequest() {
+
+        steps.openPullRequestsPage(OWNER, REPO);
+
+        steps.createPullRequestFromBranch(BRANCH);
+
+        steps.closePullRequestForBranch(BRANCH);
+
+        steps.shouldNotSeePullRequestForBranch(BRANCH);
+
+    }
+
+    @AfterEach
+
+    public void stopDriver() {
+
+        steps.stopDriver();
+
+    }
+```
+
+The code annotations provide additional information: Microservice, Story, JiraIssue, Tags, DisplayName, etc. Each annotation makes test run reports more flexible and detailed, so the main task here is to make sure Allure TestOps gets all the data and maps it with test case fields correctly.
+
+> ***Allure Report users won’t need to do anything in addition to the work done. Allure TestOps uses the same syntax as Report.***
+
+Let’s link the test case and the code. By now, each test case has Feature, Story and Suite:
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/01-Screenshot-2-1-1024x551.webp" width="1600" height="862" alt="" />
+
+* * *
+
+<a id="how_to_explain" />
+
+### How to explain what you need to Allure TestOps?
+
+So, what if we need to analyze and group our tests based on different parameters? Let it be a ‘Microservice’. The microservice is defined as a custom annotation in the code and it will provide information about the source of the code tested.
+
+Go to Administration -> Custom Fields. Create a Custom Field called Microservice. And this is a label that is related to Microservice from the code.
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/02-Screenshot-2-3-1024x554.webp" width="1600" height="865" alt="" />
+
+Now, set up the field in the project. So, in the “Custom Fields” section we need to create something which will go to microservice grouping. The key is provided in the annotation microservice. It will appear in the test results, and based on this key we will group the tests that go to one microservice or to another.
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/03-Screenshot-2-2-1024x421.webp" width="1600" height="658" alt="" />
+
+Let’s take a look at how the system works under the hood. After test suite execution, Allure generates an \\allure-results folder that contains the JSON result files. In fact, Allure Report provides all the annotated labels within the result:
+
+```text title="Allure Report JSON example"
+	"labels": [{
+
+		"name": "tag",
+
+		"value": "web"
+
+	}, {
+
+		"name": "tag",
+
+		"value": "regress"
+
+	}, {
+
+		"name": "tag",
+
+		"value": "smoke"
+
+	}, {
+
+		"name": "layer",
+
+		"value": "web"
+
+	}, {
+
+		"name": "owner",
+
+		"value": "eroshenkoam"
+
+	}, {
+
+		"name": "feature",
+
+		"value": "Pull Requests"
+
+	}, {
+
+		"name": "jira",
+
+		"value": "AE-2"
+
+	}, {
+
+		"name": "story",
+
+		"value": "Create new pull request"
+
+	}, {
+
+		"name": "msrv",
+
+		"value": "Billing"
+
+	}, {
+
+		"name": "jira",
+
+		"value": "AE-1"
+
+	}, {
+
+		"name": "tm4j",
+
+		"value": "AE-T6"
+
+	}, {
+
+		"name": "language",
+
+		"value": "java"
+
+	}, {
+
+		"name": "package",
+
+		"value": "io.qameta.allure.PullRequestsWebTest"
+
+	}, {
+
+		"name": "testClass",
+
+		"value": "io.qameta.allure.PullRequestsWebTest"
+
+	}, {
+
+		"name": "testMethod",
+
+		"value": "shouldCreatePullRequest"
+
+	}, {
+
+		"name": "suite",
+
+		"value": "io.qameta.allure.PullRequestsWebTest"
+
+	}],
+
+	"links": []
+
+}
+```
+
+There are “name”: “tag” and “value”: “api”, “name”: “tag” and “value”: “smoke”, which means that the test in the code is already marked. So this data for each test will be provided to Allure TestOps.
+
+**It’s important to remember that the data will be updated at the launch as you run the tests, but the test cases will be updated only on the launch closure.**
+
+It means that new fields are displayed in the Launch -> Tree tab for the results first, and then, on the Launch closure, the Microservice field pops up in the Test Case interface! This is how the Live Documentation feature works.
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/04-Screenshot-2-4-1024x499.webp" width="1600" height="779" alt="" />
+
+> ***The whole idea behind that is that you’d like to be sure everything works as intended within the launch before pushing the changes to the testing documentation. If anything goes wrong, just cancel the launch and keep your test cases safe. While everything runs fine, the information is automatically updated in the documentation.***
+
+* * *
+
+<a id="custom_fields_ftw" />
+
+### Custom Fields FTW! How to build custom trees and additional UI marks for tests
+
+Another great thing about metadata management in Allure TestOps is the fact you can build custom test case trees and layouts.
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/05-Screenshot-2-5-2048x1285.webp" width="1600" height="1004" alt="" />
+
+Let’s create Layer criteria. In our code, we can see that there are ‘rest’ and ‘web’ layers. So, it’s either API testing, or web UI testing.
+
+For the test layers, create the key “rest” and link it to the global test layer “API Tests”. And do the same for “UI Tests”. Then we need to link the “web” layer to the global test layer, “UI Tests”. The important thing is to link them correctly: rest → API and web → UI.
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/06-Screenshot-2-6-1024x374.webp" width="1600" height="584" alt="" />
+
+Run -> Build -> Launch -> Trees. When the results arrive, the information about the layers is here already.
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/07-Screenshot-2-7-1024x564.webp" width="1600" height="881" alt="" />
+
+Now, how can we use the information about this in the representation of the test cases and representation of the test results? Let’s go to the settings, and settings allow us to build a tree.
+
+For example, there are “Features”, “Feature” and “Story” groups, already predefined by the system. But if it’s not enough for us, we can create another tree.
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/08-Screenshot-2-8-1024x260.webp" width="1600" height="406" alt="" />
+
+After that, in the Launches tab, we can build a custom tree, grouped by Microservice. And the neat part is that an overview screen of the Launch report automatically gets a widget that visualizes pass-fail-broken rates for custom groups.
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/09-Screenshot-2-9-1024x331.webp" width="1600" height="518" alt="" />
+
+So, this is how you can create automation rules for analyzing specific data slices with annotations and custom field automation in half an hour!
+
+* * *
+
+<a id="how_to_link_test_cases" />
+
+### How to link test cases with JIRA
+
+Custom fields are the superpower of a tester, when it comes to building easy-to-manage test suites. We can make our test case database even more integrated with the team infrastructure! Let’s create another custom annotation, Jira:
+
+```text title="Custom field configuration example"
+package io.qameta.allure;
+
+import java.lang.annotation.Documented;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Inherited;
+import java.lang.annotation.Repeatable;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+/**
+ * @author eroshenkoam (Artem Eroshenko).
+ */
+
+@Documented
+@Inherited
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.METHOD, ElementType.TYPE})
+@Repeatable(JiraIssues.class)
+@LabelAnnotation(name = "jira")
+public @interface JiraIssue {
+
+    String value();
+
+}
+```
+
+We’ll name it ‘jira’ and define the interface as JiraIssue. It means, any test case with @JiraIssue annotation will be available to Allure TestOps via project settings. The settings are defined the same way as for Microservice or Layer:
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/10-Screenshot-2-10-1024x446.webp" width="1600" height="698" alt="" />
+
+With this information, Allure TestOps will link test cases data to Jira issues. And again: Build -> Launch -> Tree. Here, we see that some tests got new clickable fields:
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/11-Screenshot-2-11-1024x490.webp" width="1600" height="766" alt="" />
+
+Allure widget for JIRA provides dynamic widgets to display test cases and launches connected with the ticket. That means, your team won’t even need to dig into Allure in case they need any information about related test cases!
+
+<Figure src="/blog/allure-testops-hands-on-guide-part-2/12-Screenshot-2-12-1024x404.webp" width="1600" height="631" alt="" />
+
+<a id="h.y0ii5uj955jo" />
+
+#### Learn more about Allure tools
+
+Qameta Software focuses on developing amazing tools that help software testers. Learn more about Allure Report and [Allure TestOps](https://qameta.io/?utm_source=ultimateqa&utm_medium=post&utm_campaign=ultimateqa_second_post&utm_content=2022-07-01) on our website.
+
+***This is the end of the second part of ‘Allure TestOps at UltimateQA’ series. Next time, we’ll learn how to improve workflow with manual tests with some TestOps magic!***

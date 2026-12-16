@@ -1,0 +1,116 @@
+---
+title: "MsTest vs NUnit: Which Should You Use And Why?"
+description: "MSTest VS NUnit: Which should you use and why? Check out the answer to this question and which one I recommend."
+seoTitle: "MsTest vs NUnit: Which Should You Use And Why? - Ultimate QA"
+date: "2020-11-20T15:40:55Z"
+modified: "2020-11-20T15:40:58Z"
+topic: "test-automation"
+legacyId: 214769
+legacyCategories: ["test-automation-frameworks"]
+---
+
+MsTest and NUnit are the two most popular unit testing frameworks in the .NET ecosystem. I always get questions from my students asking about which should be used and why. Let’s talk about the advantages and disadvantages of each solution.
+
+## Parallelization
+
+Parallelization is one of the most critical components when it comes to picking a unit testing library. A unit testing library that has poor parallelization is automatically at a massive disadvantage because it will slow down your continuous integration pipeline.
+
+### Parallelization with MsTest x NUnit
+
+Parallelization at the Class aka Fixture level with NUnit is just fine. The problem arises when you want to parallelize at the method aka test method level.
+
+#### How to parallelize methods with NUnit
+
+The problem is that class level fields are not natively thread safe. As a result, [NUnit expects the end-user to make sure that our code is thread-safe and will not handle that for us](https://github.com/nunit/nunit/issues/2573).
+
+Here is what you have to do in order to have your NUnit test methods run in parallel. [This article also does an excellent job at explaining](https://blog.sanderaernouts.com/running-unit-tests-in-parallel-with-nunit).
+
+```csharp title="ParallelAtMethodsWithSelenium.cs"
+[TestFixture]
+[Parallelizable(ParallelScope.All)]
+class ParallelAtMethodsWithSelenium
+{
+    private sealed class TestScope : IDisposable
+    {
+        public IWebDriver Driver { get; }
+        private string SauceUserName { get; }
+        private string SauceAccessKey { get; }
+        private Dictionary<string, object> SauceOptions { get; }
+        public TestScope()
+        {
+            var chromeOptions = new ChromeOptions
+            {
+                BrowserVersion = "latest",
+                PlatformName = "Windows 10",
+                UseSpecCompliantProtocol = true
+            };
+            //TODO please supply your Sauce Labs user name in an environment variable
+            SauceUserName = Environment.GetEnvironmentVariable("SAUCE_USERNAME", EnvironmentVariableTarget.User);
+            //TODO please supply your own Sauce Labs access Key in an environment variable
+            SauceAccessKey = Environment.GetEnvironmentVariable("SAUCE_ACCESS_KEY", EnvironmentVariableTarget.User);
+            SauceOptions = new Dictionary<string, object>
+            {
+                ["username"] = SauceUserName,
+                ["accessKey"] = SauceAccessKey
+            };
+            SauceOptions.Add("name", TestContext.CurrentContext.Test.Name);
+            chromeOptions.AddAdditionalCapability("sauce:options", SauceOptions, true);
+
+            Driver = new RemoteWebDriver(new Uri("https://ondemand.saucelabs.com/wd/hub"),
+                chromeOptions.ToCapabilities(), TimeSpan.FromSeconds(600));
+        }
+
+        public void Dispose()
+        {
+            //clean-up code goes here
+            if (Driver == null)
+                return;
+            var passed = TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Passed;
+            ((IJavaScriptExecutor)Driver).ExecuteScript("sauce:job-result=" + (passed ? "passed" : "failed"));
+            Driver.Quit();
+        }
+    }
+    [Test]
+    public void Test1()
+    {
+        using (var scope = new TestScope())
+        {
+            scope.Driver.Navigate().GoToUrl("https://www.saucedemo.com");
+            Assert.AreEqual("Swag Labs", scope.Driver.Title);
+        }
+    }
+    [Test]
+    public void Test2()
+    {
+        using (var scope = new TestScope())
+        {
+            scope.Driver.Navigate().GoToUrl("https://www.saucedemo.com");
+            Assert.AreEqual("Swag Labs", scope.Driver.Title);
+        }
+    }
+}
+```
+
+The key here is that you cannot reuse the `SetUp` and `Teardown` from `NUnit` and have to write your own.
+
+The `SetUp` needs to be part of the `TestScope` of the `IDisposable`. The `Teardown` needs to happen in the `Dispose()`.
+
+This may be acceptable to you.
+
+The question is do you want to do the extra work to manage thread-safety of your tests?
+
+## Execution speed
+
+MsTest is a native unit testing library that comes with Visual Studio from Microsoft. NUnit is an extra Nuget package that needs to be installed on top and interact with the APIs of Visual Studio. Nunit likely doesn’t have direct integration into the native APIs like MsTest does.
+
+As a result, from my experience, **MsTest is faster**. I don’t have hard data on this, but from my experience and intuition, it only makes sense that MsTest is faster with its tight integration with Visual Studio.
+
+## Which one is more future-proof?
+
+Can Microsoft break NUnit’s integration with Visual Studio or can NUnit break Visual Studio? Which organization has the control here? It’s obviously Microsoft and MsTest. There’s no guarantee that their future changes will not break something about NUnit.
+
+MsTest is less likely to be impacted by future changes to software.
+
+## Should you use MsTest or NUnit?
+
+The parity between the APIs is so similar that it’s negligible. The main difference is the ability of MsTest to execute in parallel at the method level. Also, the tight integration of MsTest with Visual Studio provides advantages in both speed and robustness when compared to NUnit. As a result, I recommend MsTest.

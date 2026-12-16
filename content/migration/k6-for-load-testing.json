@@ -1,0 +1,51 @@
+{
+ "slug": "k6-for-load-testing",
+ "legacyId": 218314,
+ "sourceHash": "bcfc0e4e3f6745577a91735d54835f66d3bcf96452c090f22e361def0f929f40",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {},
+  "images": 1,
+  "code": 17
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/k6-for-load-testing/01-image.webp": "85abd54a6f0defb6",
+   "/blog/k6-for-load-testing/00-Blog-Posts-5.webp": "a7f45547017ad95b"
+  },
+  "code": [
+   "886ccd4cf6c378ba",
+   "5c14ba320f531906",
+   "b0644de10dce0fcc",
+   "c8c17c714d909c7a",
+   "07ad84bc31b36c02",
+   "dda4dd57f168a4ca",
+   "8c818488eff047af",
+   "86005b051ffc02ba",
+   "a35739ef14320db1",
+   "2048715417571e23",
+   "6a52cc79573cba89",
+   "570b5976fced2a89",
+   "3b17a25735565e44",
+   "d5574a3e4104f6b3",
+   "3246c2e34f6de9c3",
+   "1ced1b9e30bf09d6",
+   "310a57bc4fb9b520"
+  ],
+  "links": [
+   "https://k6.io/docs/get-started/installation/",
+   "https://k6.io/docs/get-started/running-k6/",
+   "https://k6.io/docs/using-k6/k6-options/",
+   "https://k6.io/docs/get-started/results-output/",
+   "https://k6.io/docs/using-k6/metrics/",
+   "https://k6.io/docs/using-k6/thresholds/",
+   "https://k6.io/docs/using-k6/scenarios/",
+   "https://k6.io/docs/testing-guides/api-load-testing/",
+   "https://github.com/grafana/xk6-dashboard"
+  ]
+ },
+ "exceptions": []
+}

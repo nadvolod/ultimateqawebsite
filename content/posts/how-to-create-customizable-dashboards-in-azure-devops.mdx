@@ -1,0 +1,141 @@
+---
+title: "How to Create Customizable Dashboards in Azure DevOps"
+description: "This article will guide you on how to create dashboards of test results in Azure DevOps. It will be useful if you use Azure Pipelines."
+seoTitle: "How to Create Customizable Dashboards in Azure DevOps - Ultimate QA"
+date: "2023-11-12T16:47:38Z"
+modified: "2024-05-16T01:03:30Z"
+topic: "devops"
+image: "/blog/how-to-create-customizable-dashboards-in-azure-devops/00-Blog-Posts-10.webp"
+legacyId: 217749
+legacyCategories: ["devops"]
+---
+
+<a id="h-introduction" />
+
+## Introduction
+
+Azure DevOps provides a comprehensive ecosystem for software development teams, offering a wide array of capabilities including version control, project planning, build automation, testing, and release management. The platform also includes support for dashboarding, which provides the ability to visually represent data from a project. This article will guide you on how to create dashboards of test results in Azure DevOps. It will be useful for you if you use Azure Pipelines to run tests.
+
+<a id="h-what-are-azure-devops-dashboards" />
+
+## What are Azure DevOps Dashboards?
+
+Dashboards in Azure DevOps are customizable interactive signboards that provide real-time information, analytics, and insights of the project. They allow team members to monitor metrics, view progress across multiple projects, and track key performance indicators. Dashboards can display test results, work items, build and release statuses, and much more.
+
+<a id="h-why-use-dashboards-for-test-results" />
+
+## Why Use Dashboards for Test Results?
+
+Using dashboards for displaying test results provides a clear and concise way to understand test performance at a glance. Dashboards can show test pass rates, test failure rates, test coverage, trends over time, and other key test metrics. This helps in making informed decisions, reduces the time taken to identify and respond to issues, and improves overall project efficiency.
+
+<a id="h-creating-dashboards-for-test-results-in-azure-devops" />
+
+## Creating Dashboards for Test Results in Azure DevOps
+
+Here are the steps to create dashboards for test results in Azure DevOps:
+
+<a id="h-1-navigate-to-dashboards" />
+
+### 1\. Navigate to Dashboards
+
+Log into Azure DevOps and select the project you want to create a dashboard. Once inside the project, click on the ‘Dashboards’ option located in the left-hand menu.
+
+<a id="h-2-create-a-new-dashboard" />
+
+### 2\. Create a New Dashboard
+
+Click on the ‘New Dashboard’ button, provide a Name, Description, and Dashboard Type for your dashboard, and then click on ‘Create’.
+
+<Figure src="/blog/how-to-create-customizable-dashboards-in-azure-devops/03-Captura-de-Tela-2023-07-27-as-21-28-52.webp" width="565" height="652" alt="azure devops dashboards" />
+
+<a id="h-3-add-widgets" />
+
+### 3\. Add Widgets
+
+After your dashboard is created, it’s time to add widgets to it. Click on the ‘Edit’ button and then on the ‘Add a widget’ button. Azure DevOps provides many widgets that can display test results, such as:
+
+-   Test Result Trend (displays the trend of test results over time and provides critical metrics)
+-   Test Result Trend (Advanced) (displays the trend of test results over time and provides a large number of metrics)
+
+Add any widgets you find relevant by clicking on them, setting their properties, and then clicking on the ‘Add’ button. Once you’ve added all your widgets, click on ‘Done Editing’.
+
+<a id="h-4-customize-widgets" />
+
+### 4\. Customize Widgets
+
+Each widget can be configured and customized to display data in a way that best suits your needs.
+
+Suppose you want to set up a dashboard that will display test results and their passing rate.
+
+Click on the settings icon on the widget, and adjust its properties as needed:
+
+1.  Select needed pipeline
+2.  Set a Primary chart to show the outcome count of all tests
+3.  Set a Secondary chart to the percentage of passed tests
+4.  click on the ‘Save’ button.
+
+<Figure src="/blog/how-to-create-customizable-dashboards-in-azure-devops/05-Captura-de-Tela-2023-07-27-as-21-29-24.webp" width="323" height="705" alt="azure devops dashboards" />
+
+<Figure src="/blog/how-to-create-customizable-dashboards-in-azure-devops/06-Captura-de-Tela-2023-07-27-as-21-29-44-1024x506.webp" width="1099" height="543" alt="azure devops dashboards" />
+
+<a id="h-5-share-dashboard" />
+
+### 5\. Share Dashboard
+
+Once you’re satisfied with your dashboard, it can be shared with your team.
+
+1.  Click on the Dashboard ‘Settings’ button
+2.  Choose the ‘Manage permissions for this dashboard’ settings
+3.  Select the team or team members with whom you want to share it
+4.  Give them the appropriate permissions so they can see it
+5.  Click on Save.
+
+## Valuable metrics
+
+<a id="h-count-of-passed-tests" />
+
+### Count of Passed Tests:
+
+This metric represents the number of tests that have successfully passed without any failures or errors. A passed test typically indicates that the specific test scenario or requirement has been met without any issues.
+
+<a id="h-count-of-failed-tests" />
+
+### Count of Failed Tests:
+
+This refers to the number of tests that did not pass and encountered errors or discrepancies. A failed test can signify potential defects or issues in the software.
+
+<a id="h-count-of-other-tests" />
+
+### Count of Other Tests:
+
+This captures tests that neither passed nor failed but had some other status. This could include tests that were skipped, inconclusive, or aborted for some reason.
+
+<a id="h-percentage-of-passed-tests" />
+
+### Percentage of Passed Tests:
+
+This metric is calculated by taking the number of passed tests and dividing it by the total number of tests, then multiplying by 100 to get a percentage. It provides a ratio to understand the proportion of tests that were successful.
+
+<Figure src="/blog/how-to-create-customizable-dashboards-in-azure-devops/08-Captura-de-Tela-2023-10-21-as-20-17-04-1024x497.webp" width="1236" height="600" alt="" />
+
+<a id="h-count-of-total-tests" />
+
+### Count of Total Tests:
+
+The sum of all tests executed, regardless of their result. This includes passed, failed, and other tests. It gives a holistic view of the test coverage and the extent of testing.
+
+<a id="h-run-duration" />
+
+### Run Duration:
+
+This refers to the time taken to execute the entire test suite or a specific set of tests. This metric is vital for understanding the efficiency of the tests and identifying opportunities for optimization, especially in continuous integration/continuous deployment (CI/CD) environments where quick feedback is essential.
+
+<Figure src="/blog/how-to-create-customizable-dashboards-in-azure-devops/09-Captura-de-Tela-2023-10-21-as-20-17-23-1024x487.webp" width="1237" height="588" alt="" />
+
+<a id="h-conclusion" />
+
+## Conclusion
+
+The Dashboards are flexible tools in Azure DevOps, so don’t hesitate to experiment with different widgets and configurations to find what works best for your team. Over time, the dashboard can become a powerful visualization of the progress and quality of your tests, offering actionable insights to keep your project on track.
+
+In conclusion, Azure DevOps dashboards are an excellent tool for managing and visualizing test results in real-time. They provide a transparent view of the testing process, enabling teams to react quickly to changes and maintain the pace of development.

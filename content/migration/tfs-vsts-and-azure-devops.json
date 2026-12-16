@@ -1,0 +1,77 @@
+{
+ "slug": "tfs-vsts-and-azure-devops",
+ "legacyId": 213143,
+ "sourceHash": "cec588fbc57668f6d29b984af253caee256e62da7772f4c8cecc6d64352668a8",
+ "source": {
+  "youtube": [],
+  "giphy": [],
+  "gists": {
+   "7e4b1a3d1d811d5adfb33939880dc60d": [
+    "72e8f8b52b89ed7f"
+   ],
+   "742a5cfcaac71324beb8cc34101f3a9d": [
+    "80e879685f92baf2",
+    "80e879685f92baf2"
+   ]
+  },
+  "images": 6,
+  "code": 8
+ },
+ "published": {
+  "youtube": [],
+  "giphy": [],
+  "images": {
+   "/blog/tfs-vsts-and-azure-devops/01-Setting-ADO-variables-scaled.webp": "09c53ad6cb74fbb3",
+   "/blog/tfs-vsts-and-azure-devops/02-variables.webp": "088a220e0a06bf64",
+   "/blog/tfs-vsts-and-azure-devops/03-ado-configuration.webp": "c492dc72a1fc8211",
+   "/blog/tfs-vsts-and-azure-devops/04-test-filtering.webp": "e154458f92784dce",
+   "/blog/tfs-vsts-and-azure-devops/05-nuget-service-connection.webp": "999d096cc904db75",
+   "/blog/tfs-vsts-and-azure-devops/06-Screen-Shot-2018-09-24-at-1-53-06-PM.webp": "96c7c5b33b9bc764",
+   "/blog/tfs-vsts-and-azure-devops/00-Azure-DevOps.webp": "5b6d6e2692e2ecbd"
+  },
+  "code": [
+   "086bde6aac6951d7",
+   "54cf4cdb87e4dffa",
+   "cc6ccfa544c33ffe",
+   "f97533276a6444a4",
+   "2b9af7a29930fd82",
+   "67872fc00bd07d18",
+   "72e8f8b52b89ed7f",
+   "e4e6780741d764c6",
+   "80e879685f92baf2",
+   "80e879685f92baf2",
+   "90c39905631086a4"
+  ],
+  "links": [
+   "https://saucelabs.com/",
+   "https://github.com/microsoft/azure-pipelines-tasks/blob/master/docs/authoring/commands.md",
+   "https://github.com/saucelabs/sauce_bindings/blob/master/dotnet/Simple.Sauce/azure-pipelines.yml",
+   "https://medium.com/slalom-engineering/vsts-ci-cd-with-environment-variables-38b22a7d113d",
+   "https://docs.microsoft.com/azure/devops/pipelines/languages/javascript",
+   "https://github.com/saucelabs-training/demo-csharp",
+   "https://github.com/saucelabs-training/demo-csharp/blob/master/SauceExamples/Web.Tests/BestPractices/test/BaseTest.cs",
+   "https://blogs.msdn.microsoft.com/vikramagrawal/2012/07/23/running-selective-unit-tests-in-vs-2012-rc-using-testcasefilter/",
+   "https://www.lytzen.name/2018/10/03/publish-nuget-packages-with-azure-devops.html",
+   "https://docs.microsoft.com/en-us/nuget/quickstart/create-and-publish-a-package-using-visual-studio?tabs=netcore-cli",
+   "https://www.nuget.org/downloads",
+   "https://prnt.sc/kb0g6n",
+   "https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/file-matching-patterns?view=vsts",
+   "https://docs.microsoft.com/en-us/visualstudio/test/configure-unit-tests-by-using-a-dot-runsettings-file",
+   "https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/test/vstest?view=vsts",
+   "https://docs.microsoft.com/en-us/azure/devops/pipelines/test/reference-qa?view=vsts#pass-params",
+   "https://docs.microsoft.com/en-us/azure/devops/pipelines/get-started-yaml?view=vsts",
+   "https://channel9.msdn.com/Events/dotnetConf/2018/S206",
+   "https://channel9.msdn.com/Events/dotnetConf/2018/S307",
+   "https://channel9.msdn.com/Events/dotnetConf/2018/S212",
+   "https://channel9.msdn.com/Events/dotnetConf/2018/S210",
+   "https://channel9.msdn.com/Events/dotnetConf/2018/S105"
+  ]
+ },
+ "exceptions": [
+  {
+   "kind": "link",
+   "id": "#1_Setup_your_username_and_access_key_in_ADO",
+   "reason": "target does not exist on the Legacy page either"
+  }
+ ]
+}
