@@ -49,7 +49,7 @@ export function EducationNewsletter() {
         <FadeInView>
           <SectionHeader
             eyebrow="Learn & Stay Informed"
-            title="Learn from 300+ free guides"
+            title="Courses and practice for test automation"
             subtitle="Whether you're starting your automation journey or staying sharp on AI — we've built the resources."
           />
         </FadeInView>

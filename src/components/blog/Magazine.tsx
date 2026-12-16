@@ -58,7 +58,7 @@ export function Magazine({ entries, library, morePublished, noteMyLife }: Magazi
 
   const lead = entries.find((e) => e.placement === 'lead') ?? entries[0]
   const startHere = entries.filter((e) => e.placement === 'start-here').slice(0, 3)
-  const inGoal = goal === 'all' ? [] : entries.filter((e) => e.goal === goal)
+  const inGoal = goal === 'all' ? [] : results
   const recommended = inGoal.find((e) => e.placement) ?? inGoal[0]
   const clear = () => {
     setGoal('all')

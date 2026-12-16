@@ -1,36 +1,25 @@
 # Remaining migration phases
 
-Phase 1 is the magazine on this branch: `/blog/`, `/library/`, root-level Legacy Post URLs, the Note My Life section, and apex canonicals while the app is still on home.ultimateqa.com (ADR 0004). The phases below are not implemented here.
+Phase 1 is the magazine on this branch: `/blog/`, `/library/`, root-level Legacy Post URLs, the Note My Life section, and apex canonicals while the app is still on home.ultimateqa.com (ADR 0004). The rest of the move is below.
 
 Vocabulary is in `GLOSSARY.md`. Legacy URL redirects are ADR 0001. Practice Pages are ADR 0002.
 
-## Phase 2 — Batch migration from the archive
+## Phases 2 and 3 — the remaining posts and the domain switch
 
-Source: the private archive repo `nadvolod/ultimateqa-archive`. It is the owner-held copy of the Legacy Site (export, database, media), not a second public site.
+These follow [the blog migration plan](blog-migration-plan.md), which replaces the steps that used to be here. The main change: there is **no WordPress fallback**. The domain moves once, after every Legacy URL has an answer on this app, and an unknown path is a 404.
 
-For each batch:
+What is built:
 
-1. Triage the batch into Keep, Merge, and Retire using search and traffic data. The Launch Set already on this site stays put.
-2. Convert Keep posts with `scripts/migrate/convert-posts.ts`. Publish them at the original Legacy URL (`/<slug>/`, trailing slash). Do not invent new paths for posts that already have one.
-3. Add Merge and Retire entries to the Redirect Map (ADR 0001): one JSON file, looked up in middleware, including wildcard families such as `/tag/*`. A merged post's Legacy URL redirects to the post that absorbed it. A retired URL redirects to the closest relevant page.
-4. Check outbound links the way the first batch did. A link to a path this app does not serve yet stays an absolute `https://ultimateqa.com/...` URL, which is WordPress until cutover and this app after it.
-5. Open one PR per batch. Do not rewrite URLs that are already live on WordPress under a different slug.
+| Step | Command or file |
+|---|---|
+| Convert Posts from the private Archive into `.migration/staging` | `npx tsx scripts/migrate/convert-posts.ts --all` |
+| Publish reviewed Posts into the site | `npx tsx scripts/migrate/convert-posts.ts --publish <slugs>`, then `npm run migrate:routes` |
+| Propose Keep, Merge or Retire for every URL | `npx tsx scripts/migrate/triage.ts` (writes to the private Archive) |
+| Check published Posts against their source on every build | `npm run check:posts` |
+| Redirects and removed pages (ADR 0001) | `src/data/legacy/redirects.json`, resolved in `src/lib/legacy.ts` |
+| Request every Legacy URL from a running copy | `npm run check:urls -- <base URL>`; add `--final` before the switch |
 
-Practice Pages stay frozen (ADR 0002). They are not part of a content batch.
-
-## Phase 3 — Apex cutover
-
-Cutover is the moment ultimateqa.com is served by this app instead of WordPress. Order matters, because the apex is behind Cloudflare and WordPress still has to answer paths that have not been migrated.
-
-1. **Know the WordPress origin hostname.** It is the WPMUDev host that answers WordPress today, not `ultimateqa.com`. If the fallback target is the apex, the proxy loops. The hostname is configuration (`WP_FALLBACK_ORIGIN`), supplied at cutover. This document does not guess it.
-2. **Attach the domain on Vercel.** Add `ultimateqa.com` to the project that already serves home.ultimateqa.com. Issue the certificate through Vercel.
-3. **Point Cloudflare at Vercel.** Change the apex record so Cloudflare sends `ultimateqa.com` to Vercel. Leave Cloudflare as the DNS host. Do this only after the Vercel domain is verified, so the apex does not point at a project that rejects the host.
-4. **Fallback for unmigrated paths.** Middleware checks the path against routes this app owns: pages in the app router, Keep posts, Practice Pages, and files in `public/`. Anything else is rewritten, not redirected, to `https://<WP_FALLBACK_ORIGIN><path>` with the original query string. The browser stays on `ultimateqa.com/<path>/`. WordPress renders the page. As a batch from Phase 2 lands, that path stops matching the fallback and this app serves it.
-5. **Redirect the subdomain.** `home.ultimateqa.com` 301s to `https://ultimateqa.com` on the same path. A Vercel domain redirect is enough. Middleware can do it too if the host header is the subdomain, but it must not 301 a request that is already on the apex.
-6. **Canonicals and the sitemap.** Set `NEXT_PUBLIC_SERVE_ORIGIN=https://ultimateqa.com` (or remove the override) so `sitemap.xml` lists apex URLs. `rel=canonical` is already the apex (ADR 0004). Remove the WordPress plugin that redirects `/` to home.ultimateqa.com before the apex is attached, or the homepage canonical and that redirect fight each other.
-7. **Fallback period.** Keep the WordPress origin reachable for 30 days, then shut it down and delete the fallback. After that, an unknown path is a 404 on this app, plus the Redirect Map for retired URLs.
-
-Do not proxy `/api/` or `/_next/` to WordPress.
+Practice Pages stay frozen (ADR 0002).
 
 ## Cross-repo automation — Note My Life launch posts
 

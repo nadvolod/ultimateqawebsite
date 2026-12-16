@@ -144,7 +144,8 @@ async function convert(post: LegacyPost, categories: Map<number, string>): Promi
   const frontmatter = {
     title: decode(post.title.rendered),
     description: yoast.description ?? summary(decode(post.excerpt.rendered).replace(/\s*\[…\]$/, '')),
-    seoTitle: yoast.title,
+    // one Post has its slug as its search title; the page then falls back to the real title
+    seoTitle: yoast.title === slug ? undefined : yoast.title,
     date: `${post.date_gmt}Z`,
     modified: `${post.modified_gmt}Z`,
     topic: topicForCategories(slugs),
