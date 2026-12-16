@@ -94,7 +94,13 @@ const rows: Row[] = [...posts.map((p) => ['post', p] as const), ...pages.map((p)
   else if (type === 'page') [proposed, reason] = ['Review', 'Page: rebuild it, redirect it or remove it']
   else if (words < THIN) [proposed, reason] = ['Review', `Only ${words} words`]
   else if (!(item.slug in warnings)) [proposed, reason] = ['Review', 'Not converted yet']
-  else if (warnings[item.slug].length) reason = `Converts with notes: ${warnings[item.slug].join('; ').slice(0, 200)}`
+  else if (warnings[item.slug].length) {
+    const missing = warnings[item.slug].filter((w) => /^(featured-)?image /.test(w)).length
+    const other = warnings[item.slug].length - missing
+    const left = (fs.readFileSync(path.join(STAGING, 'content/posts', `${item.slug}.mdx`), 'utf8').match(/<Figure /g) ?? []).length
+    proposed = 'Review'
+    reason = [missing && `${missing} images can no longer be downloaded, ${left} remain`, other && `${other} other notes in the conversion report`].filter(Boolean).join('; ')
+  }
   return {
     url, id: String(item.id), type,
     title: item.title.rendered.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, '&'),
