@@ -109,7 +109,7 @@ export function ArticleView({
           <div className="mx-auto mt-10 max-w-[1000px] xl:col-span-3 xl:row-start-2 xl:w-full">
             <Image
               src={post.image}
-              alt=""
+              alt={post.imageAlt ?? ''}
               width={1200}
               height={675}
               sizes="(min-width: 1000px) 952px, 100vw"
@@ -140,6 +140,18 @@ export function ArticleView({
           <div className="prose-post">
             <PostBody source={body} offer={midPost.map((cta) => <OfferCta key={cta.id} cta={cta} />)} />
           </div>
+
+          {post.faq && post.faq.length > 0 && (
+            <section aria-labelledby="faq" className="prose-post mt-14">
+              <h2 id="faq">Frequently asked questions</h2>
+              {post.faq.map((f) => (
+                <div key={f.question}>
+                  <h3>{f.question}</h3>
+                  <p>{f.answer}</p>
+                </div>
+              ))}
+            </section>
+          )}
 
           <div className="mt-14">
             <NewsletterForm cta={endCta} />

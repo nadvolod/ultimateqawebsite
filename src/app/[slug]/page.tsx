@@ -6,7 +6,7 @@ import { GOALS } from '@/data/goals'
 import { selectCtas } from '@/data/ctas'
 import type { Post } from '@/types'
 import { ArticleView, type RelatedLink } from '@/components/blog/ArticleView'
-import { canonicalUrl } from '@/lib/seo'
+import { canonicalUrl, structuredData } from '@/lib/seo'
 
 export const dynamicParams = false
 
@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = getPost((await params).slug)
   if (!post) return {}
-  const url = canonicalUrl(`/${post.slug}/`)
+  const url = post.canonical ?? canonicalUrl(`/${post.slug}/`)
   return {
     title: { absolute: post.seoTitle ?? `${post.title} - Ultimate QA` },
     description: post.description,
@@ -64,13 +64,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const headings = getHeadings(post.body)
   const ctas = selectCtas(post)
   return (
-    <ArticleView
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(post)) }} />
+      <ArticleView
       post={post}
       headings={headings}
       body={withOfferSlot(post.body)}
       midPost={ctas.midPost}
       endCta={ctas.end}
       related={readNext(post)}
-    />
+      />
+    </>
   )
 }

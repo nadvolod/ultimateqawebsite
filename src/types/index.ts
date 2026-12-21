@@ -115,6 +115,28 @@ export interface PostFrontmatter {
   legacyCategories?: string[]
   /** Overrides the automatic mid-post Offer CTA; extra ids add further CTAs. */
   ctas?: CtaId[]
+  /** Alt text for `image`. Required on Posts that fall under the SEO and AEO rule (CLAUDE.md). */
+  imageAlt?: string
+  /** Absolute URL when another site holds the original copy of this Post, so search engines credit that one. */
+  canonical?: string
+  /** Questions and answers shown under the body and sent to search engines as FAQPage data. */
+  faq?: Faq[]
+  /** The event a Post announces; sent to search engines as schema.org Event data. */
+  event?: PostEvent
+}
+
+export interface Faq {
+  question: string
+  answer: string
+}
+
+export interface PostEvent {
+  name: string
+  /** ISO 8601 with a UTC offset, e.g. 2027-01-16T09:30:00-05:00. */
+  startDate: string
+  endDate: string
+  ticketUrl: string
+  organizer: { name: string; url: string }
 }
 
 export interface Post extends PostFrontmatter {
