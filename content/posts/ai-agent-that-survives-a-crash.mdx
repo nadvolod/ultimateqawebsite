@@ -1,0 +1,237 @@
+---
+title: "How to Build an AI Agent That Survives a Crash (Python + Temporal)"
+description: "Build a small AI agent in Python that recovers from crashes and waits for human approval. Then kill it mid-run and watch it pick up where it left off."
+seoTitle: "How to Build an AI Agent That Survives a Crash - Ultimate QA"
+date: "2026-12-21T16:00:00Z"
+topic: "devops"
+image: "/blog/ai-agent-that-survives-a-crash/workshop.png"
+---
+
+I'm Nikolay Advolodkin from UltimateQA. In this tutorial, you'll build a small AI agent in Python, kill it while it's working, and watch it finish the job anyway.
+
+It takes about 15 minutes. You don't need an API key, because I've stubbed the model calls. Swap in your own when you're ready.
+
+## Why retry loops aren't enough
+
+Most agent code handles failure with a retry loop. That works when one call fails. It does nothing when the process running the loop is gone.
+
+An agent that runs for more than a few seconds needs three things:
+
+1. **State that outlives the process.** Finished steps are recorded, so a new worker can carry on.
+2. **Side effects that are safe to repeat.** A step can still run more than once.
+3. **A place to stop and ask a human.** Some actions need approval first.
+
+Temporal gives you the first and makes the third simple. The second is still your job, and we'll get to it.
+
+## What you'll build
+
+A content agent with four steps: research a topic, write a draft, wait for your approval, then publish.
+
+You'll need Python, the [Temporal CLI](https://docs.temporal.io/cli) and the Python SDK:
+
+```bash
+pip install temporalio
+```
+
+## Step 1: Put the risky work in Activities
+
+An Activity is a function that's allowed to fail. Model calls, API calls and database queries all belong here. Save this as `activities.py`:
+
+```python
+import asyncio
+
+from temporalio import activity
+
+
+@activity.defn
+async def research(topic: str) -> str:
+    print("research: running")
+    await asyncio.sleep(2)  # swap in your LLM or search call
+    return f"Three key facts about {topic}"
+
+
+@activity.defn
+async def write_draft(notes: str) -> str:
+    print("write_draft: running")
+    await asyncio.sleep(20)  # slow on purpose, so you can crash it
+    return f"Draft based on: {notes}"
+
+
+@activity.defn
+async def publish(draft: str) -> str:
+    print("publish: running")
+    return f"Published: {draft}"
+```
+
+## Step 2: Put the steps in a Workflow
+
+The Workflow is the plan. It reads like the happy path, with no retry code in sight. Save this as `workflow.py`:
+
+```python
+from datetime import timedelta
+
+from temporalio import workflow
+
+with workflow.unsafe.imports_passed_through():
+    from activities import publish, research, write_draft
+
+
+@workflow.defn
+class ContentAgent:
+    def __init__(self) -> None:
+        self.approved = False
+
+    @workflow.signal
+    def approve(self) -> None:
+        self.approved = True
+
+    @workflow.run
+    async def run(self, topic: str) -> str:
+        timeout = timedelta(seconds=30)
+
+        notes = await workflow.execute_activity(
+            research, topic, start_to_close_timeout=timeout
+        )
+        draft = await workflow.execute_activity(
+            write_draft, notes, start_to_close_timeout=timeout
+        )
+
+        await workflow.wait_condition(lambda: self.approved)
+
+        return await workflow.execute_activity(
+            publish, draft, start_to_close_timeout=timeout
+        )
+```
+
+The `wait_condition` line is your human in the loop. The agent stops there until someone sends the `approve` Signal.
+
+## Step 3: Add a worker, a starter and an approver
+
+The worker runs your code. Save this as `worker.py`:
+
+```python
+import asyncio
+
+from temporalio.client import Client
+from temporalio.worker import Worker
+
+from activities import publish, research, write_draft
+from workflow import ContentAgent
+
+
+async def main() -> None:
+    client = await Client.connect("localhost:7233")
+    worker = Worker(
+        client,
+        task_queue="content-agent",
+        workflows=[ContentAgent],
+        activities=[research, write_draft, publish],
+    )
+    print("Worker started")
+    await worker.run()
+
+
+asyncio.run(main())
+```
+
+Save this as `start.py`:
+
+```python
+import asyncio
+
+from temporalio.client import Client
+
+from workflow import ContentAgent
+
+
+async def main() -> None:
+    client = await Client.connect("localhost:7233")
+    handle = await client.start_workflow(
+        ContentAgent.run,
+        "durable execution",
+        id="content-agent-1",
+        task_queue="content-agent",
+    )
+    print(await handle.result())
+
+
+asyncio.run(main())
+```
+
+And this as `approve.py`:
+
+```python
+import asyncio
+
+from temporalio.client import Client
+
+from workflow import ContentAgent
+
+
+async def main() -> None:
+    client = await Client.connect("localhost:7233")
+    handle = client.get_workflow_handle("content-agent-1")
+    await handle.signal(ContentAgent.approve)
+
+
+asyncio.run(main())
+```
+
+## Step 4: Crash it
+
+Open four terminals and run one command in each, in this order:
+
+1. `temporal server start-dev`
+2. `python worker.py`
+3. `python start.py`
+4. Keep this one free for the approval.
+
+Watch the worker. When you see `write_draft: running`, press Ctrl+C. Your agent is now dead in the middle of step two.
+
+Start the worker again with `python worker.py`, and give it up to 30 seconds. You should see `write_draft: running` again, but not `research: running`. The research step already finished, so Temporal uses its recorded result instead of running it again.
+
+Think about that with a real model behind it. You don't pay for the research call twice.
+
+## Step 5: Approve it
+
+Once the draft is done, the agent waits for you. In your fourth terminal, run:
+
+```bash
+python approve.py
+```
+
+The agent publishes and `start.py` prints the result. Open the Temporal UI at `http://localhost:8233` to see every step, including the crash.
+
+## Lessons from the crash
+
+### Lesson 1: Timeouts decide how fast you recover
+
+When a worker vanishes, Temporal can't see that your Activity died. It retries once the timeout passes. Here that's 30 seconds. Set it to an hour and you could wait an hour.
+
+### Lesson 2: A step can run twice
+
+You just saw `write_draft` run twice. For a draft, that's fine. For a payment or an email, it isn't. Give those calls an idempotency key so a repeat does nothing.
+
+### Lesson 3: Keep the Workflow predictable
+
+Model calls, random numbers and network requests belong in Activities. Temporal rebuilds the Workflow by replaying its history, so the same history must always lead to the same steps.
+
+## FAQ
+
+**How many times does Temporal retry a failed Activity?** By default, there's no limit. It waits 1 second, doubles the wait each time and caps it at 100 seconds. You can change all of that with a retry policy.
+
+**Do I need Temporal Cloud?** No. This tutorial runs on the local development server.
+
+**Can I use this with my agent framework?** Yes. Temporal has an integration for the OpenAI Agents SDK, for example.
+
+## Take it further
+
+You now have one durable agent with a human in the loop. Next come several agents working together, each able to fail and recover on its own.
+
+I'm teaching that live with Packt on Saturday, January 16, at 9:30 AM ET. It's hands-on and runs in your browser. [Join me, with my speaker discount](https://www.eventbrite.co.uk/e/engineering-production-ready-multi-agent-llm-systems-tickets-2005869981110?aff=Nikolay&discount=NIKOLAY20).
+
+<Figure src="/blog/ai-agent-that-survives-a-crash/workshop.png" width="1200" height="675" alt="Engineering Production-Ready Multi-Agent LLM Systems, a live workshop with Packt taught by Nikolay Advolodkin on Saturday, January 16" />
+
+Did your agent survive? Send me what happened.
+
+Thank you!
